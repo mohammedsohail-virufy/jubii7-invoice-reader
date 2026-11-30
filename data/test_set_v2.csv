@@ -1,0 +1,31 @@
+text,label,source
+Cement Type I 50kg bags,cement,test_v2_final
+OPC 52.5R bulk tanker,cement,test_v2_final
+Block work mortar premix 40kg,cement,test_v2_final
+أسمنت مقاوم للأملاح ٥٠ كغ,cement,test_v2_final
+اسمنت ابيض للتشطيبات,cement,test_v2_final
+Tile adhesive C1 grey 20kg,cement,test_v2_final
+Reinforcing steel T16 B500B,steel,test_v2_final
+Rebar couplers 25mm,steel,test_v2_final
+Galvanized tie wire 1.5mm,steel,test_v2_final
+حديد مبروم ١٦ ملم,steel,test_v2_final
+شبك تسليح ملحوم,steel,test_v2_final
+Structural steel angle 75x75x6,steel,test_v2_final
+Dune sand for backfill,aggregates,test_v2_final
+Coarse aggregate 20mm crushed,aggregates,test_v2_final
+Washed river sand,aggregates,test_v2_final
+رمل ناعم مغسول للخرسانة,aggregates,test_v2_final
+حصمة ٢٠ ملم,aggregates,test_v2_final
+Sub-base Class A,aggregates,test_v2_final
+Concrete masonry units 200mm,blocks,test_v2_final
+Hollow CMU 8 inch,blocks,test_v2_final
+Paving stones grey 80mm,blocks,test_v2_final
+بلوك اسمنتي مفرغ ٢٠ سم,blocks,test_v2_final
+طابوق ٤ إنش,blocks,test_v2_final
+Kerb units precast,blocks,test_v2_final
+Mobile crane 50 ton with driver,services,test_v2_final
+Boom pump charges,services,test_v2_final
+Skip hire and disposal,services,test_v2_final
+رسوم النقل والتحميل,services,test_v2_final
+أجرة عمال تفريغ,services,test_v2_final
+Material testing fees,services,test_v2_final
