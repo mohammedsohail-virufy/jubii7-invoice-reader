@@ -22,9 +22,12 @@ scan ─► OCR/layout ─► JSON ─► profile ─► check (12 rules) ─►
 |---|---|
 | **Invoice** | 10 errors, 3 warnings, 1 info. Correct total **AED 23,504.04** vs printed 23,606.30: the customer was overcharged **AED 102.26** |
 | **Root causes** | sand line 24 × 65 = 1,560 (printed 1,650); VAT charged on the pre-discount total; words ≠ figure; Cash + Credit both ticked; 45 vs ٣٠ days; 31/11 is not a date |
-| **Model** (5×5 repeated stratified k-fold) | macro-F1 **0.846 ± 0.109** (word TF-IDF + logistic regression, best of 3) |
-| **Unseen challenge set** (30 new lines) | model alone 0.655 → **rules → model 0.754**; lines decided automatically 23% → **63%** at 95% accuracy |
-| **Quality gates** | 111 tests pass · 90% coverage · ruff, mypy --strict, bandit, pip-audit (0 CVEs), radon: all pass |
+| **Model** (round 2) | word + char TF-IDF + logistic regression, trained on 57 real + 690 synthetic bilingual lines |
+| **Final test set** (30 new lines, written before selection, scored once) | macro-F1 **0.83** (unchanged vs round 1); lines the model decides itself **50% → 77%**, all correct (+27 pts, 95% CI [+10, +43]); with rules, **87%** decided automatically at 96% accuracy |
+| **Validation set** (challenge, 30 lines) | model macro-F1 0.655 → **0.859**; rules → model 0.754 → **0.874** |
+| **Scenario invoices** | 33 synthetic invoices × 11 planted error types: the checker catches **every** one, **0** false alarms on clean invoices |
+| **OCR benchmark** | 22 scenario images through the site's OCR (Tesseract.js, eng+ara): clean scans **59/66 line items read (89%, was 11%)**, 90% classified correctly, **0 false errors**; low-res phone photos read totals and dates but **0 table rows** (needs layout-aware OCR) |
+| **Quality gates** | 154 tests pass · 92% coverage · ruff, mypy --strict, bandit, pip-audit (0 CVEs), radon: all pass |
 | **Puzzle** | brute force over 5!³ assignments, exactly one survives: **Chen is the chef, Dev lives in Abu Dhabi** |
 
 ## Quick start (about 3 minutes)
@@ -38,6 +41,9 @@ jubii7 check                       # profile + check the challenge invoice (add 
 jubii7 train                       # compare 3 models, k-fold CV, curves, challenge set, MLflow runs, model card
 jubii7 predict "حديد تسليح ١٦ مم"    # rules → model cascade for one line
 python scripts/quality.py          # every quality gate, results in reports/quality/
+python scripts/run_experiments.py  # round-2 model experiment: validation, final test, bootstrap CIs
+python scripts/generate_scenarios.py  # render scenario invoices: clean scan PNG + phone-photo JPG each
+python scripts/ocr_benchmark.py    # scenario images -> OCR -> scan analysis vs ground truth (needs node; npm install in scripts/ocr)
 jubii7 serve                       # dashboard: http://127.0.0.1:8000   API docs: /docs
 mlflow ui --backend-store-uri sqlite:///mlflow.db    # optional: compare runs in MLflow
 ```
@@ -87,7 +93,7 @@ src/jubii7/
   classifier/portable.py  model as JSON weights, scored in pure Python (browser build)
   puzzle/solver.py        warm-up
   track_c/                IoU and precision/recall/F1 as tested code
-tests/                    111 tests: unit, property-based, contract (Liskov), API, security, end-to-end training
+tests/                    unit, property-based, contract (Liskov), API, security, scenario, leakage-guard and end-to-end tests: unit, property-based, contract (Liskov), API, security, end-to-end training
 scripts/quality.py        runs every quality gate
 data/                     invoice JSON (+ corrected copy), labelled lines, labelling guide, unseen challenge set
 reports/                  evaluation.json, figures/, challenge predictions, CV mistakes, quality/

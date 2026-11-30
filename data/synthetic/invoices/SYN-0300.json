@@ -1,0 +1,126 @@
+{
+  "supplier": {
+    "name_en": "SAMPLE BUILDING MATERIALS LLC",
+    "name_ar": "مؤسسة نموذجية لمواد البناء",
+    "address": "Industrial Area, UAE (fictitious)",
+    "trn": "170943636342857"
+  },
+  "invoice_no": "SYN-0300",
+  "date": "16/11/2026",
+  "customer_ar": "مؤسسة تجريبية للمقاولات",
+  "customer_trn": "163596210463904",
+  "po_no": "PO/٠٣٠٠",
+  "delivery_to_ar": "موقع مشروع - أبوظبي",
+  "payment": {
+    "cash": false,
+    "bank_transfer": true,
+    "cheque": false,
+    "credit": false
+  },
+  "groups": [
+    {
+      "name": "Site A - Foundation",
+      "lines": [
+        {
+          "no": 1,
+          "desc_en": "Washed gravel 20 mm",
+          "desc_ar": "حصى مغسول",
+          "unit": "tonne",
+          "ordered": "12",
+          "delivered": "12",
+          "unit_price": "79.02",
+          "amount": "948.24",
+          "_category": "aggregates"
+        },
+        {
+          "no": 2,
+          "desc_en": "Hollow block 10 cm",
+          "desc_ar": "بلوك مجوف",
+          "unit": "حبة",
+          "ordered": "٢٤٤٣",
+          "delivered": "٢٤٤٣",
+          "unit_price": "3.53",
+          "amount": "8,623.79",
+          "_category": "blocks"
+        },
+        {
+          "no": 3,
+          "desc_en": "Cement bulk per tonne",
+          "desc_ar": "أسمنت سائب",
+          "unit": "طن",
+          "ordered": "21",
+          "delivered": "21",
+          "unit_price": "299.71",
+          "amount": "6,293.91",
+          "_category": "cement"
+        },
+        {
+          "no": 4,
+          "desc_en": "Interlock paver 8 cm",
+          "desc_ar": "انترلوك",
+          "unit": "m²",
+          "ordered": "44",
+          "delivered": "44",
+          "unit_price": "46.64",
+          "amount": "2,052.16",
+          "_category": "blocks"
+        }
+      ],
+      "subtotal": "17,918.10"
+    },
+    {
+      "name": "Site B - Walls & roof",
+      "lines": [
+        {
+          "no": 5,
+          "desc_en": "Interlock paver 6 cm",
+          "desc_ar": "انترلوك",
+          "unit": "m²",
+          "ordered": "١٦٠",
+          "delivered": "١٦٠",
+          "unit_price": "43.54",
+          "amount": "6,966.40",
+          "_category": "blocks"
+        },
+        {
+          "no": 6,
+          "desc_en": "Concrete pump hire per day",
+          "desc_ar": "إيجار مضخة خرسانة",
+          "unit": "يوم",
+          "ordered": "4",
+          "delivered": "4",
+          "unit_price": "1,292.31",
+          "amount": "5,169.24",
+          "_category": "services"
+        }
+      ],
+      "subtotal": "12,235.64"
+    }
+  ],
+  "totals": {
+    "total_before_discount": "30,053.74",
+    "discount_label": "",
+    "discount": "(0.00)",
+    "taxable_amount": "30,053.74",
+    "vat_rate": 0.05,
+    "vat": "1,502.69",
+    "grand_total": "31,556.43"
+  },
+  "amount_in_words_value": "31,556.43",
+  "deliveries": [
+    {
+      "id": "D1",
+      "items": [
+        1
+      ],
+      "planned_date": "17/11/2026",
+      "received_by": "Site engineer"
+    }
+  ],
+  "terms_en": "Payment due within 60 days of invoice date.",
+  "terms_ar": "يستحق الدفع خلال ٦٠ يوماً.",
+  "terms_days_en": "60",
+  "terms_days_ar": "٦٠",
+  "customer_signature": "signed",
+  "_scenario": "subtotal"
+}

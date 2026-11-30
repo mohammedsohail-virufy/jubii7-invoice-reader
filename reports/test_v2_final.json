@@ -1,0 +1,24 @@
+{
+  "baseline_word_real_only": {
+    "rows": 30,
+    "model_f1": 0.8329,
+    "cascade_f1": 0.9331,
+    "rule_coverage": 0.6667,
+    "rule_precision": 0.95,
+    "model_automation": 0.5,
+    "cascade_automation": 0.7333,
+    "model_automated_accuracy": 0.9333,
+    "cascade_automated_accuracy": 0.9545
+  },
+  "improved_wordchar_synthetic": {
+    "rows": 30,
+    "model_f1": 0.8293,
+    "cascade_f1": 0.8987,
+    "rule_coverage": 0.6667,
+    "rule_precision": 0.95,
+    "model_automation": 0.7667,
+    "cascade_automation": 0.8667,
+    "model_automated_accuracy": 1.0,
+    "cascade_automated_accuracy": 0.9615
+  }
+}

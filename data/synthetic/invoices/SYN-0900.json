@@ -1,0 +1,126 @@
+{
+  "supplier": {
+    "name_en": "SAMPLE BUILDING MATERIALS LLC",
+    "name_ar": "مؤسسة نموذجية لمواد البناء",
+    "address": "Industrial Area, UAE (fictitious)",
+    "trn": "163045932549181"
+  },
+  "invoice_no": "SYN-0900",
+  "date": "01/11/2026",
+  "customer_ar": "مؤسسة تجريبية للمقاولات",
+  "customer_trn": "191826162390140",
+  "po_no": "PO/٠٩٠٠",
+  "delivery_to_ar": "موقع مشروع - أبوظبي",
+  "payment": {
+    "cash": false,
+    "bank_transfer": true,
+    "cheque": false,
+    "credit": false
+  },
+  "groups": [
+    {
+      "name": "Site A - Foundation",
+      "lines": [
+        {
+          "no": 1,
+          "desc_en": "Steel channel 100 mm",
+          "desc_ar": "مجرى حديد",
+          "unit": "length",
+          "ordered": "25",
+          "delivered": "25",
+          "unit_price": "361.81",
+          "amount": "9,045.25",
+          "_category": "steel"
+        },
+        {
+          "no": 2,
+          "desc_en": "White cement 40 kg",
+          "desc_ar": "أسمنت أبيض",
+          "unit": "bag",
+          "ordered": "103",
+          "delivered": "103",
+          "unit_price": "33.32",
+          "amount": "3,431.96",
+          "_category": "cement"
+        },
+        {
+          "no": 3,
+          "desc_en": "Steel plate 10 mm",
+          "desc_ar": "صاج حديد",
+          "unit": "لوح",
+          "ordered": "82",
+          "delivered": "82",
+          "unit_price": "521.28",
+          "amount": "42,744.96",
+          "_category": "steel"
+        },
+        {
+          "no": 4,
+          "desc_en": "Steel I-beam 200 mm",
+          "desc_ar": "كمرة حديد",
+          "unit": "طول",
+          "ordered": "٧",
+          "delivered": "٧",
+          "unit_price": "643.61",
+          "amount": "4,505.27",
+          "_category": "steel"
+        }
+      ],
+      "subtotal": "59,727.44"
+    },
+    {
+      "name": "Site B - Walls & roof",
+      "lines": [
+        {
+          "no": 5,
+          "desc_en": "Solid block 20 cm",
+          "desc_ar": "بلوك مصمت",
+          "unit": "حبة",
+          "ordered": "1,590",
+          "delivered": "1,588",
+          "unit_price": "3.37",
+          "amount": "5,351.56",
+          "_category": "blocks"
+        },
+        {
+          "no": 6,
+          "desc_en": "Transport to site",
+          "desc_ar": "نقل إلى الموقع",
+          "unit": "trip",
+          "ordered": "3",
+          "delivered": "3",
+          "unit_price": "417.32",
+          "amount": "1,251.96",
+          "_category": "services"
+        }
+      ],
+      "subtotal": "6,603.52"
+    }
+  ],
+  "totals": {
+    "total_before_discount": "66,330.96",
+    "discount_label": "Discount 5% on Site B",
+    "discount": "(330.18)",
+    "taxable_amount": "66,000.78",
+    "vat_rate": 0.05,
+    "vat": "3,300.04",
+    "grand_total": "69,300.82"
+  },
+  "amount_in_words_value": "69,300.82",
+  "deliveries": [
+    {
+      "id": "D1",
+      "items": [
+        1
+      ],
+      "planned_date": "02/11/2026",
+      "received_by": "Site engineer"
+    }
+  ],
+  "terms_en": "Payment due within 30 days of invoice date.",
+  "terms_ar": "يستحق الدفع خلال ٣٠ يوماً.",
+  "terms_days_en": "30",
+  "terms_days_ar": "٣٠",
+  "customer_signature": "signed",
+  "_scenario": "short_delivery"
+}

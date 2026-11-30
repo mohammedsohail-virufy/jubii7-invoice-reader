@@ -1,0 +1,126 @@
+{
+  "supplier": {
+    "name_en": "SAMPLE BUILDING MATERIALS LLC",
+    "name_ar": "مؤسسة نموذجية لمواد البناء",
+    "address": "Industrial Area, UAE (fictitious)",
+    "trn": "109527794431354"
+  },
+  "invoice_no": "SYN-0200",
+  "date": "08/11/2026",
+  "customer_ar": "مؤسسة تجريبية للمقاولات",
+  "customer_trn": "185148580283410",
+  "po_no": "PO/٠٢٠٠",
+  "delivery_to_ar": "موقع مشروع - أبوظبي",
+  "payment": {
+    "cash": false,
+    "bank_transfer": true,
+    "cheque": false,
+    "credit": false
+  },
+  "groups": [
+    {
+      "name": "Site A - Foundation",
+      "lines": [
+        {
+          "no": 1,
+          "desc_en": "Steel I-beam 200 mm",
+          "desc_ar": "كمرة حديد",
+          "unit": "length",
+          "ordered": "3",
+          "delivered": "3",
+          "unit_price": "402.85",
+          "amount": "1,118.55",
+          "_category": "steel"
+        },
+        {
+          "no": 2,
+          "desc_en": "Reinforcement steel grade 60 16 mm",
+          "desc_ar": "حديد تسليح درجة ٦٠",
+          "unit": "طن",
+          "ordered": "23",
+          "delivered": "23",
+          "unit_price": "2,558.11",
+          "amount": "58,836.53",
+          "_category": "steel"
+        }
+      ],
+      "subtotal": "60,045.08"
+    },
+    {
+      "name": "Site B - Walls & roof",
+      "lines": [
+        {
+          "no": 3,
+          "desc_en": "Ready mix mortar 40 kg",
+          "desc_ar": "مونة أسمنتية جاهزة",
+          "unit": "كيس",
+          "ordered": "173",
+          "delivered": "173",
+          "unit_price": "24.34",
+          "amount": "4,210.82",
+          "_category": "cement"
+        },
+        {
+          "no": 4,
+          "desc_en": "Hollow block 15 cm",
+          "desc_ar": "بلوك مجوف",
+          "unit": "piece",
+          "ordered": "1,041",
+          "delivered": "1,041",
+          "unit_price": "3.78",
+          "amount": "3,934.98",
+          "_category": "blocks"
+        },
+        {
+          "no": 5,
+          "desc_en": "Cement bulk per tonne",
+          "desc_ar": "أسمنت سائب",
+          "unit": "طن",
+          "ordered": "٢٨",
+          "delivered": "٢٨",
+          "unit_price": "290.41",
+          "amount": "8,131.48",
+          "_category": "cement"
+        },
+        {
+          "no": 6,
+          "desc_en": "Loading and unloading",
+          "desc_ar": "تحميل وتنزيل",
+          "unit": "رحلة",
+          "ordered": "1",
+          "delivered": "1",
+          "unit_price": "204.75",
+          "amount": "204.75",
+          "_category": "services"
+        }
+      ],
+      "subtotal": "16,482.03"
+    }
+  ],
+  "totals": {
+    "total_before_discount": "76,527.11",
+    "discount_label": "Discount 5% on Site B",
+    "discount": "(824.10)",
+    "taxable_amount": "75,703.01",
+    "vat_rate": 0.05,
+    "vat": "3,785.15",
+    "grand_total": "79,488.16"
+  },
+  "amount_in_words_value": "79,488.16",
+  "deliveries": [
+    {
+      "id": "D1",
+      "items": [
+        1
+      ],
+      "planned_date": "09/11/2026",
+      "received_by": "Site engineer"
+    }
+  ],
+  "terms_en": "Payment due within 60 days of invoice date.",
+  "terms_ar": "يستحق الدفع خلال ٦٠ يوماً.",
+  "terms_days_en": "60",
+  "terms_days_ar": "٦٠",
+  "customer_signature": "signed",
+  "_scenario": "line_maths"
+}

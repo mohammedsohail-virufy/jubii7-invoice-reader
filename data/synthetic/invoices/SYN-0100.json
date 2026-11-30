@@ -1,0 +1,115 @@
+{
+  "supplier": {
+    "name_en": "SAMPLE BUILDING MATERIALS LLC",
+    "name_ar": "مؤسسة نموذجية لمواد البناء",
+    "address": "Industrial Area, UAE (fictitious)",
+    "trn": "120962923203762"
+  },
+  "invoice_no": "SYN-0100",
+  "date": "04/11/2026",
+  "customer_ar": "مؤسسة تجريبية للمقاولات",
+  "customer_trn": "198093984958585",
+  "po_no": "PO/٠١٠٠",
+  "delivery_to_ar": "موقع مشروع - أبوظبي",
+  "payment": {
+    "cash": false,
+    "bank_transfer": true,
+    "cheque": false,
+    "credit": false
+  },
+  "groups": [
+    {
+      "name": "Site A - Foundation",
+      "lines": [
+        {
+          "no": 1,
+          "desc_en": "Insulated block 20 cm",
+          "desc_ar": "بلوك عازل",
+          "unit": "piece",
+          "ordered": "1,963",
+          "delivered": "1,963",
+          "unit_price": "8.81",
+          "amount": "17,294.03",
+          "_category": "blocks"
+        },
+        {
+          "no": 2,
+          "desc_en": "Hollow block 20 cm",
+          "desc_ar": "بلوك مجوف",
+          "unit": "piece",
+          "ordered": "٢١٧٦",
+          "delivered": "٢١٧٦",
+          "unit_price": "4.04",
+          "amount": "8,791.04",
+          "_category": "blocks"
+        }
+      ],
+      "subtotal": "26,085.07"
+    },
+    {
+      "name": "Site B - Walls & roof",
+      "lines": [
+        {
+          "no": 3,
+          "desc_en": "White cement 25 kg",
+          "desc_ar": "أسمنت أبيض",
+          "unit": "كيس",
+          "ordered": "357",
+          "delivered": "357",
+          "unit_price": "39.20",
+          "amount": "13,994.40",
+          "_category": "cement"
+        },
+        {
+          "no": 4,
+          "desc_en": "Steel I-beam 200 mm",
+          "desc_ar": "كمرة حديد",
+          "unit": "طول",
+          "ordered": "13",
+          "delivered": "13",
+          "unit_price": "401.68",
+          "amount": "5,221.84",
+          "_category": "steel"
+        },
+        {
+          "no": 5,
+          "desc_en": "Concrete pump hire per day",
+          "desc_ar": "إيجار مضخة خرسانة",
+          "unit": "day",
+          "ordered": "4",
+          "delivered": "4",
+          "unit_price": "2,142.93",
+          "amount": "8,571.72",
+          "_category": "services"
+        }
+      ],
+      "subtotal": "27,787.96"
+    }
+  ],
+  "totals": {
+    "total_before_discount": "53,873.03",
+    "discount_label": "",
+    "discount": "(0.00)",
+    "taxable_amount": "53,873.03",
+    "vat_rate": 0.05,
+    "vat": "2,693.65",
+    "grand_total": "56,566.68"
+  },
+  "amount_in_words_value": "56,566.68",
+  "deliveries": [
+    {
+      "id": "D1",
+      "items": [
+        1
+      ],
+      "planned_date": "05/11/2026",
+      "received_by": "Site engineer"
+    }
+  ],
+  "terms_en": "Payment due within 60 days of invoice date.",
+  "terms_ar": "يستحق الدفع خلال ٦٠ يوماً.",
+  "terms_days_en": "60",
+  "terms_days_ar": "٦٠",
+  "customer_signature": "signed",
+  "_scenario": "clean"
+}

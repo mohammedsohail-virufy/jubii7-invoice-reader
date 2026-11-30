@@ -61,3 +61,7 @@ def test_code_browser_blocks_path_traversal_and_non_whitelisted_files(client: Te
 
 def test_code_browser_reads_a_whitelisted_file() -> None:
     assert "class Check" in CodeBrowser(ROOT).read("src/jubii7/invoice/checks/base.py")
+
+
+def test_code_browser_never_lists_dependency_folders() -> None:
+    assert not any("node_modules" in f or "__pycache__" in f for f in CodeBrowser(ROOT).files())

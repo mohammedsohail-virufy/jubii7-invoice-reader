@@ -1,0 +1,115 @@
+{
+  "supplier": {
+    "name_en": "SAMPLE BUILDING MATERIALS LLC",
+    "name_ar": "مؤسسة نموذجية لمواد البناء",
+    "address": "Industrial Area, UAE (fictitious)",
+    "trn": "106634955904772"
+  },
+  "invoice_no": "SYN-0700",
+  "date": "13/11/2026",
+  "customer_ar": "مؤسسة تجريبية للمقاولات",
+  "customer_trn": "129962826607608",
+  "po_no": "PO/٠٧٠٠",
+  "delivery_to_ar": "موقع مشروع - أبوظبي",
+  "payment": {
+    "cash": false,
+    "bank_transfer": true,
+    "cheque": false,
+    "credit": false
+  },
+  "groups": [
+    {
+      "name": "Site A - Foundation",
+      "lines": [
+        {
+          "no": 1,
+          "desc_en": "Binding wire 1.6 mm",
+          "desc_ar": "سلك ربط",
+          "unit": "coil",
+          "ordered": "33",
+          "delivered": "33",
+          "unit_price": "84.49",
+          "amount": "2,788.17",
+          "_category": "steel"
+        },
+        {
+          "no": 2,
+          "desc_en": "Rapid hardening cement 50 kg",
+          "desc_ar": "أسمنت سريع التصلب",
+          "unit": "bag",
+          "ordered": "320",
+          "delivered": "320",
+          "unit_price": "23.27",
+          "amount": "7,446.40",
+          "_category": "cement"
+        }
+      ],
+      "subtotal": "10,234.57"
+    },
+    {
+      "name": "Site B - Walls & roof",
+      "lines": [
+        {
+          "no": 3,
+          "desc_en": "Welded steel mesh A193",
+          "desc_ar": "شبك حديد ملحوم",
+          "unit": "لوح",
+          "ordered": "89",
+          "delivered": "89",
+          "unit_price": "155.17",
+          "amount": "13,810.13",
+          "_category": "steel"
+        },
+        {
+          "no": 4,
+          "desc_en": "Road base material",
+          "desc_ar": "مادة أساس طرق",
+          "unit": "طن",
+          "ordered": "٨",
+          "delivered": "٨",
+          "unit_price": "37.24",
+          "amount": "297.92",
+          "_category": "aggregates"
+        },
+        {
+          "no": 5,
+          "desc_en": "Delivery charge",
+          "desc_ar": "رسوم التوصيل",
+          "unit": "رحلة",
+          "ordered": "4",
+          "delivered": "4",
+          "unit_price": "177.22",
+          "amount": "708.88",
+          "_category": "services"
+        }
+      ],
+      "subtotal": "14,816.93"
+    }
+  ],
+  "totals": {
+    "total_before_discount": "25,051.50",
+    "discount_label": "Discount 2% on Site B",
+    "discount": "(296.34)",
+    "taxable_amount": "24,755.16",
+    "vat_rate": 0.05,
+    "vat": "1,237.76",
+    "grand_total": "25,992.92"
+  },
+  "amount_in_words_value": "25,992.92",
+  "deliveries": [
+    {
+      "id": "D1",
+      "items": [
+        1
+      ],
+      "planned_date": "14/11/2026",
+      "received_by": "Site engineer"
+    }
+  ],
+  "terms_en": "Payment due within 30 days of invoice date.",
+  "terms_ar": "يستحق الدفع خلال ٣٠ يوماً.",
+  "terms_days_en": "30",
+  "terms_days_ar": "٤٥",
+  "customer_signature": "signed",
+  "_scenario": "terms_conflict"
+}

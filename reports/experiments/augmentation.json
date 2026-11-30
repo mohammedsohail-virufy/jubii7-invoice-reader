@@ -1,0 +1,293 @@
+{
+  "matrix": [
+    {
+      "model": "word",
+      "synthetic_rows": 0,
+      "cv_f1_real_rows": 0.8465,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.6554,
+        "cascade_f1": 0.754,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.2333,
+        "cascade_automation": 0.6333,
+        "model_automated_accuracy": 1.0,
+        "cascade_automated_accuracy": 0.9474
+      }
+    },
+    {
+      "model": "word",
+      "synthetic_rows": 266,
+      "cv_f1_real_rows": 1.0,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.6616,
+        "cascade_f1": 0.8443,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.5,
+        "cascade_automation": 0.8,
+        "model_automated_accuracy": 1.0,
+        "cascade_automated_accuracy": 0.9583
+      }
+    },
+    {
+      "model": "char",
+      "synthetic_rows": 0,
+      "cv_f1_real_rows": 0.8335,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.6889,
+        "cascade_f1": 0.7632,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.5,
+        "cascade_automation": 0.7,
+        "model_automated_accuracy": 1.0,
+        "cascade_automated_accuracy": 0.9524
+      }
+    },
+    {
+      "model": "char",
+      "synthetic_rows": 266,
+      "cv_f1_real_rows": 0.9883,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.7675,
+        "cascade_f1": 0.8135,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.5667,
+        "cascade_automation": 0.7667,
+        "model_automated_accuracy": 1.0,
+        "cascade_automated_accuracy": 0.9565
+      }
+    },
+    {
+      "model": "word+char",
+      "synthetic_rows": 0,
+      "cv_f1_real_rows": 0.8381,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.7131,
+        "cascade_f1": 0.7969,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.5,
+        "cascade_automation": 0.7,
+        "model_automated_accuracy": 1.0,
+        "cascade_automated_accuracy": 0.9524
+      }
+    },
+    {
+      "model": "word+char",
+      "synthetic_rows": 266,
+      "cv_f1_real_rows": 1.0,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.789,
+        "cascade_f1": 0.8369,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.6,
+        "cascade_automation": 0.7667,
+        "model_automated_accuracy": 1.0,
+        "cascade_automated_accuracy": 0.9565
+      }
+    }
+  ],
+  "selection_grid": [
+    {
+      "per_category": 60,
+      "synthetic_rows": 266,
+      "C": 3.0,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.789,
+        "cascade_f1": 0.8369,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.4667,
+        "cascade_automation": 0.7667,
+        "model_automated_accuracy": 1.0,
+        "cascade_automated_accuracy": 0.9565
+      }
+    },
+    {
+      "per_category": 60,
+      "synthetic_rows": 266,
+      "C": 10.0,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.789,
+        "cascade_f1": 0.8369,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.6,
+        "cascade_automation": 0.7667,
+        "model_automated_accuracy": 1.0,
+        "cascade_automated_accuracy": 0.9565
+      }
+    },
+    {
+      "per_category": 60,
+      "synthetic_rows": 266,
+      "C": 30.0,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.789,
+        "cascade_f1": 0.8369,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.6,
+        "cascade_automation": 0.7667,
+        "model_automated_accuracy": 1.0,
+        "cascade_automated_accuracy": 0.9565
+      }
+    },
+    {
+      "per_category": 150,
+      "synthetic_rows": 690,
+      "C": 3.0,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.8587,
+        "cascade_f1": 0.8736,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.6,
+        "cascade_automation": 0.8,
+        "model_automated_accuracy": 1.0,
+        "cascade_automated_accuracy": 0.9583
+      }
+    },
+    {
+      "per_category": 150,
+      "synthetic_rows": 690,
+      "C": 10.0,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.8587,
+        "cascade_f1": 0.8736,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.6333,
+        "cascade_automation": 0.8,
+        "model_automated_accuracy": 1.0,
+        "cascade_automated_accuracy": 0.9583
+      }
+    },
+    {
+      "per_category": 150,
+      "synthetic_rows": 690,
+      "C": 30.0,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.8587,
+        "cascade_f1": 0.8736,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.7,
+        "cascade_automation": 0.8667,
+        "model_automated_accuracy": 0.9524,
+        "cascade_automated_accuracy": 0.9231
+      }
+    },
+    {
+      "per_category": 300,
+      "synthetic_rows": 1427,
+      "C": 3.0,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.8587,
+        "cascade_f1": 0.8736,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.6,
+        "cascade_automation": 0.8,
+        "model_automated_accuracy": 1.0,
+        "cascade_automated_accuracy": 0.9583
+      }
+    },
+    {
+      "per_category": 300,
+      "synthetic_rows": 1427,
+      "C": 10.0,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.8587,
+        "cascade_f1": 0.8736,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.7,
+        "cascade_automation": 0.8667,
+        "model_automated_accuracy": 0.9524,
+        "cascade_automated_accuracy": 0.9231
+      }
+    },
+    {
+      "per_category": 300,
+      "synthetic_rows": 1427,
+      "C": 30.0,
+      "validation": {
+        "rows": 30,
+        "model_f1": 0.8308,
+        "cascade_f1": 0.8736,
+        "rule_coverage": 0.5333,
+        "rule_precision": 0.9375,
+        "model_automation": 0.7333,
+        "cascade_automation": 0.8667,
+        "model_automated_accuracy": 0.9091,
+        "cascade_automated_accuracy": 0.9231
+      }
+    }
+  ],
+  "final_test_v2": {
+    "baseline": {
+      "rows": 30,
+      "model_f1": 0.8329,
+      "cascade_f1": 0.9331,
+      "rule_coverage": 0.6667,
+      "rule_precision": 0.95,
+      "model_automation": 0.5,
+      "cascade_automation": 0.7333,
+      "model_automated_accuracy": 0.9333,
+      "cascade_automated_accuracy": 0.9545
+    },
+    "production": {
+      "rows": 30,
+      "model_f1": 0.8293,
+      "cascade_f1": 0.8987,
+      "rule_coverage": 0.6667,
+      "rule_precision": 0.95,
+      "model_automation": 0.7667,
+      "cascade_automation": 0.8667,
+      "model_automated_accuracy": 1.0,
+      "cascade_automated_accuracy": 0.9615
+    },
+    "bootstrap_diff": {
+      "model_f1": {
+        "mean": -0.0029,
+        "ci95": [
+          -0.1046,
+          0.0972
+        ]
+      },
+      "cascade_f1": {
+        "mean": -0.0367,
+        "ci95": [
+          -0.1218,
+          0.0
+        ]
+      },
+      "model_automation": {
+        "mean": 0.267,
+        "ci95": [
+          0.1,
+          0.4333
+        ]
+      }
+    }
+  }
+}

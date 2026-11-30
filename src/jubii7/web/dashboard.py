@@ -22,6 +22,7 @@ BROWSABLE_DIRS = ("src", "tests", "scripts", "docs", "data", ".github")
 BROWSABLE_FILES = ("README.md", "pyproject.toml", "Dockerfile", ".pre-commit-config.yaml")
 BROWSABLE_SUFFIXES = {".py", ".md", ".json", ".csv", ".toml", ".yml", ".yaml", ".txt", ".html", ".css", ".js"}
 MAX_FILE_BYTES = 400_000
+EXCLUDED_DIRS = {"__pycache__", "node_modules"}  # never list dependency folders
 
 
 def _read_json(path: Path) -> Any:
@@ -47,6 +48,8 @@ class ReportReader:
             "challenge_rows": self._csv(self.reports / "challenge_predictions.csv"),
             "mistakes": self._csv(self.reports / "mistakes_cv.csv"),
             "figures": sorted(p.name for p in (self.reports / "figures").glob("*.png")),
+            "scenarios": self._csv(self.root / "data" / "synthetic" / "invoices" / "manifest.csv"),
+            "ocr_benchmark": _read_json(self.reports / "ocr_benchmark.json"),
             "quality": self.quality_payload(),
         }
 
@@ -124,7 +127,10 @@ class CodeBrowser:
                 found += [
                     p.relative_to(self.root).as_posix()
                     for p in sorted(base.rglob("*"))
-                    if p.is_file() and p.suffix in BROWSABLE_SUFFIXES and "__pycache__" not in p.parts
+                    if p.is_file()
+                    and p.suffix in BROWSABLE_SUFFIXES
+                    and not (EXCLUDED_DIRS & set(p.parts))
+                    and p.stat().st_size <= MAX_FILE_BYTES
                 ]
         return found
 
@@ -162,6 +168,8 @@ def mount_dashboard(app: FastAPI, root: Path) -> None:
         return {"path": path, "content": browser.read(path)}
 
     app.include_router(router)
+    samples = root / "data" / "synthetic" / "invoices"  # fictitious scenario invoices (scan + phone photo)
+    app.mount("/samples", StaticFiles(directory=samples, check_dir=False), name="samples")
     # check_dir=False: the app can start before the first training run creates the folder.
     app.mount(
         "/figures", StaticFiles(directory=root / "reports" / "figures", check_dir=False), name="figures"

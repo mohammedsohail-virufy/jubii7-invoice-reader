@@ -1,0 +1,27 @@
+SAMPLE BUILDING MATERIALS LLC                                             ‏البناء‎ 3) gal ‏مؤسسة نموذجية‎
+Industrial Area, UAE (fictitious) ‏فاتورة                                                                                                                                              ضريبية‎
+TRN 109527794431354
+Tax Invoice No. SYN-0200 Date 08/11/2026 Customer TRN 185148580283410
+#*  Description                                                         Unit         Ordered        Delivered         Unit price         Amount AED
+1 | Steel beam 200 mm                                       length 3                3 402.85            1,118.55
+ ‏كمرةحديا‎
+Reinforcement steel grade 60 16 mm                    .
+2:                                              ‏طن حديد تسليح درجة‎          23               23 2,558.11           58,836.53
+N Ready mix mortar 40 kg
+3                                                ‏كيس مونة أسمنتية    جاهزة‎         173             173                244              4,210.82
+4    Hollow black 15 em                                        piece 1,041           1,041             3.78               3,934.98
+ ‏بلوكمجوف‎
+g Cement bulk per tonne                                     ‏طن‎          YA               YA                 290.41             8,131.48
+6   Loading and unloading                                  ‏رحلة‎        1               1                 204.75           204.75
+ ‏تحميل وتنزبا‎
+Subtotal Site A 60,045.08
+Subtotal Site B 16,482.03
+Total before discount 76,527.11
+Discount 5% on Site B (824.10)
+Taxable amount 75,703.01
+VAT 5% 3,785.15
+Grand total 79,488.16
+Amount in words (value) 79,488.16
+Payment: bank_transfer D1 delivery 09/11/2026
+Payment due within 60 days of invoice date. Les: 1+ ‏يستحق الدفع خلال‎
+SAMPLE DOCUMENT - all names, numbers and companies are fictitious - scenario test set

@@ -1,0 +1,126 @@
+{
+  "supplier": {
+    "name_en": "SAMPLE BUILDING MATERIALS LLC",
+    "name_ar": "مؤسسة نموذجية لمواد البناء",
+    "address": "Industrial Area, UAE (fictitious)",
+    "trn": "144343162553981"
+  },
+  "invoice_no": "SYN-1100",
+  "date": "16/11/2026",
+  "customer_ar": "مؤسسة تجريبية للمقاولات",
+  "customer_trn": "1932831685701",
+  "po_no": "PO/١١٠٠",
+  "delivery_to_ar": "موقع مشروع - أبوظبي",
+  "payment": {
+    "cash": false,
+    "bank_transfer": true,
+    "cheque": false,
+    "credit": false
+  },
+  "groups": [
+    {
+      "name": "Site A - Foundation",
+      "lines": [
+        {
+          "no": 1,
+          "desc_en": "Steel channel 100 mm",
+          "desc_ar": "مجرى حديد",
+          "unit": "طول",
+          "ordered": "٣٤",
+          "delivered": "٣٤",
+          "unit_price": "363.43",
+          "amount": "12,356.62",
+          "_category": "steel"
+        },
+        {
+          "no": 2,
+          "desc_en": "Kerbstone 50 cm",
+          "desc_ar": "بردورة",
+          "unit": "piece",
+          "ordered": "872",
+          "delivered": "872",
+          "unit_price": "11.59",
+          "amount": "10,106.48",
+          "_category": "blocks"
+        }
+      ],
+      "subtotal": "22,463.10"
+    },
+    {
+      "name": "Site B - Walls & roof",
+      "lines": [
+        {
+          "no": 3,
+          "desc_en": "Road base material",
+          "desc_ar": "مادة أساس طرق",
+          "unit": "طن",
+          "ordered": "2",
+          "delivered": "2",
+          "unit_price": "47.20",
+          "amount": "94.40",
+          "_category": "aggregates"
+        },
+        {
+          "no": 4,
+          "desc_en": "Road base material",
+          "desc_ar": "مادة أساس طرق",
+          "unit": "طن",
+          "ordered": "10",
+          "delivered": "10",
+          "unit_price": "56.46",
+          "amount": "564.60",
+          "_category": "aggregates"
+        },
+        {
+          "no": 5,
+          "desc_en": "Cement bulk per tonne",
+          "desc_ar": "أسمنت سائب",
+          "unit": "طن",
+          "ordered": "29",
+          "delivered": "29",
+          "unit_price": "317.93",
+          "amount": "9,219.97",
+          "_category": "cement"
+        },
+        {
+          "no": 6,
+          "desc_en": "Waste removal",
+          "desc_ar": "ترحيل نفايات",
+          "unit": "trip",
+          "ordered": "2",
+          "delivered": "2",
+          "unit_price": "477.64",
+          "amount": "955.28",
+          "_category": "services"
+        }
+      ],
+      "subtotal": "10,834.25"
+    }
+  ],
+  "totals": {
+    "total_before_discount": "33,297.35",
+    "discount_label": "",
+    "discount": "(0.00)",
+    "taxable_amount": "33,297.35",
+    "vat_rate": 0.05,
+    "vat": "1,664.87",
+    "grand_total": "34,962.22"
+  },
+  "amount_in_words_value": "34,962.22",
+  "deliveries": [
+    {
+      "id": "D1",
+      "items": [
+        1
+      ],
+      "planned_date": "17/11/2026",
+      "received_by": "Site engineer"
+    }
+  ],
+  "terms_en": "Payment due within 30 days of invoice date.",
+  "terms_ar": "يستحق الدفع خلال ٣٠ يوماً.",
+  "terms_days_en": "30",
+  "terms_days_ar": "٣٠",
+  "customer_signature": "signed",
+  "_scenario": "bad_trn"
+}

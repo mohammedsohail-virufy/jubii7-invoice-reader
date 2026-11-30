@@ -2,12 +2,12 @@
   "tests": {
     "passed": true,
     "exit_code": 0,
-    "seconds": 26.2
+    "seconds": 37.0
   },
   "lint": {
     "passed": true,
     "exit_code": 0,
-    "seconds": 0.0
+    "seconds": 0.1
   },
   "format": {
     "passed": true,
@@ -17,26 +17,26 @@
   "types": {
     "passed": true,
     "exit_code": 0,
-    "seconds": 2.9
+    "seconds": 2.6
   },
   "security": {
     "passed": true,
     "exit_code": 0,
-    "seconds": 0.9
+    "seconds": 1.0
   },
   "deps": {
     "passed": true,
     "exit_code": 0,
-    "seconds": 31.5
+    "seconds": 4.6
   },
   "complexity": {
     "passed": true,
     "exit_code": 0,
-    "seconds": 0.3
+    "seconds": 0.4
   },
   "maintainability": {
     "passed": true,
     "exit_code": 0,
-    "seconds": 0.5
+    "seconds": 0.7
   }
 }

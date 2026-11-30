@@ -25,6 +25,9 @@ the same gates on every push (`.github/workflows/ci.yml`).
 | **End-to-end test** | pytest | train on a temp copy of the data → model card → load → predict an Arabic line | `test_predictor_end_to_end` |
 | **Parity test** | pytest + numpy | the browser model (JSON weights, pure Python) gives the same probabilities as scikit-learn to 1e-9 on every labelled row, for word and char n-grams | `tests/test_portable.py` |
 | **OCR-text tests** | pytest | realistic OCR output (mixed Arabic/Western digits): finds the 4 line items, skips totals, catches 24 × 65 ≠ 1,650, the invalid date, the TRN and the VAT base | `tests/test_scan.py` |
+| **Scenario tests (planted errors)** | pytest + `jubii7.synth` | 33 synthetic invoices, each with one planted error of a known type (11 types): the checker must catch every one, with zero false alarms on clean invoices | `tests/test_synth.py` |
+| **Leakage-guard test** | pytest | synthetic training text may never use a word unique to the validation (challenge) set | `test_leakage_guard_generator_never_uses_challenge_only_words` |
+| **End-to-end OCR benchmark** | Tesseract.js (same engine as the site) | rendered scan PNGs and degraded phone-photo JPGs → OCR → scan analysis, scored against ground truth | `scripts/ocr_benchmark.py` → `reports/ocr_benchmark.json` |
 | **Model quality gate** | pytest | the trained model must beat the majority-class baseline by a wide margin | `test_model_beats_majority_baseline` |
 | **Coverage** | pytest-cov | 90% of lines executed by tests; uncovered lines listed per file | `reports/quality/coverage.json` |
 
@@ -57,6 +60,8 @@ the same gates on every push (`.github/workflows/ci.yml`).
 | **Error analysis** | every CV mistake with its confidence, explained in MODEL_REPORT.md |
 | **Leakage checks** | duplicate texts rejected at load time; rules evaluated on data they were not written from |
 | **Business metrics** | automation rate and accuracy on automatic decisions, not only F1 |
+| **Train / validation / test discipline** | training rows (+ synthetic) → challenge set for selection → a final test set written before selection and scored once (commit `a8e1020`) |
+| **Paired bootstrap (5,000 resamples)** | 95% confidence intervals for the difference between two models on the same test lines, so a one-line change isn't mistaken for an improvement |
 | **Experiment tracking** | every run's params, metrics and model logged (MLflow locally; SageMaker managed MLflow on AWS) |
 | **Model card + checksum** | what was trained, on what, with which scores; SHA-256 checked before loading |
 

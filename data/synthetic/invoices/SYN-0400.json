@@ -1,0 +1,137 @@
+{
+  "supplier": {
+    "name_en": "SAMPLE BUILDING MATERIALS LLC",
+    "name_ar": "مؤسسة نموذجية لمواد البناء",
+    "address": "Industrial Area, UAE (fictitious)",
+    "trn": "131646472485943"
+  },
+  "invoice_no": "SYN-0400",
+  "date": "01/11/2026",
+  "customer_ar": "مؤسسة تجريبية للمقاولات",
+  "customer_trn": "142490111348698",
+  "po_no": "PO/٠٤٠٠",
+  "delivery_to_ar": "موقع مشروع - أبوظبي",
+  "payment": {
+    "cash": false,
+    "bank_transfer": true,
+    "cheque": false,
+    "credit": false
+  },
+  "groups": [
+    {
+      "name": "Site A - Foundation",
+      "lines": [
+        {
+          "no": 1,
+          "desc_en": "Anchor bolt M16",
+          "desc_ar": "مسمار تثبيت حديد",
+          "unit": "piece",
+          "ordered": "480",
+          "delivered": "480",
+          "unit_price": "6.40",
+          "amount": "3,072.00",
+          "_category": "steel"
+        },
+        {
+          "no": 2,
+          "desc_en": "Hollow block 15 cm",
+          "desc_ar": "بلوك مجوف",
+          "unit": "piece",
+          "ordered": "2,340",
+          "delivered": "2,340",
+          "unit_price": "2.79",
+          "amount": "6,528.60",
+          "_category": "blocks"
+        },
+        {
+          "no": 3,
+          "desc_en": "Hollow block 20 cm",
+          "desc_ar": "بلوك مجوف",
+          "unit": "piece",
+          "ordered": "681",
+          "delivered": "681",
+          "unit_price": "4.02",
+          "amount": "2,737.62",
+          "_category": "blocks"
+        }
+      ],
+      "subtotal": "12,338.22"
+    },
+    {
+      "name": "Site B - Walls & roof",
+      "lines": [
+        {
+          "no": 4,
+          "desc_en": "Portland cement 50 kg",
+          "desc_ar": "أسمنت بورتلاند",
+          "unit": "bag",
+          "ordered": "217",
+          "delivered": "217",
+          "unit_price": "17.84",
+          "amount": "3,871.28",
+          "_category": "cement"
+        },
+        {
+          "no": 5,
+          "desc_en": "Cement based tile adhesive 20 kg",
+          "desc_ar": "لاصق بلاط أسمنتي",
+          "unit": "bag",
+          "ordered": "70",
+          "delivered": "70",
+          "unit_price": "25.29",
+          "amount": "1,770.30",
+          "_category": "cement"
+        },
+        {
+          "no": 6,
+          "desc_en": "Fill sand",
+          "desc_ar": "رمل ردم",
+          "unit": "م³",
+          "ordered": "٦٠",
+          "delivered": "٦٠",
+          "unit_price": "36.36",
+          "amount": "2,181.60",
+          "_category": "aggregates"
+        },
+        {
+          "no": 7,
+          "desc_en": "Crane hire per hour",
+          "desc_ar": "إيجار رافعة",
+          "unit": "hour",
+          "ordered": "10",
+          "delivered": "10",
+          "unit_price": "601.20",
+          "amount": "6,012.00",
+          "_category": "services"
+        }
+      ],
+      "subtotal": "13,835.18"
+    }
+  ],
+  "totals": {
+    "total_before_discount": "26,173.40",
+    "discount_label": "Discount 2% on Site B",
+    "discount": "(276.70)",
+    "taxable_amount": "25,896.70",
+    "vat_rate": 0.05,
+    "vat": "1,308.67",
+    "grand_total": "27,205.37"
+  },
+  "amount_in_words_value": "27,205.37",
+  "deliveries": [
+    {
+      "id": "D1",
+      "items": [
+        1
+      ],
+      "planned_date": "02/11/2026",
+      "received_by": "Site engineer"
+    }
+  ],
+  "terms_en": "Payment due within 45 days of invoice date.",
+  "terms_ar": "يستحق الدفع خلال ٤٥ يوماً.",
+  "terms_days_en": "45",
+  "terms_days_ar": "٤٥",
+  "customer_signature": "signed",
+  "_scenario": "vat_pre_discount"
+}

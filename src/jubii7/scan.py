@@ -24,6 +24,7 @@ from jubii7.classifier.cascade import LineClassifier
 from jubii7.invoice.models import Issue, Severity
 from jubii7.text import to_number, to_western
 
+_MONEY = re.compile(r"\d[\d,]*\.\d{2}(?!\d)")  # invoices print amounts with 2 decimals
 _NUMBER = re.compile(r"\(?\d[\d,]*(?:\.\d+)?\)?")
 _DATE = re.compile(r"\b(\d{1,2})[/\-.](\d{1,2})[/\-.](\d{4})\b")
 _TRN = re.compile(r"\b\d{15}\b")
@@ -59,11 +60,13 @@ class ScanReport:
 
     def to_dict(self) -> dict[str, object]:
         errors = sum(1 for i in self.issues if i.severity is Severity.ERROR)
+        to_check = sum(1 for i in self.issues if i.severity is Severity.WARN)
         return {
             "summary": {
                 "line_items": len(self.lines),
                 "maths_checked": sum(1 for line in self.lines if line.maths != "n/a"),
                 "errors": errors,
+                "to_check": to_check,
                 "needs_review": sum(1 for line in self.lines if line.needs_review),
             },
             "lines": [asdict(line) for line in self.lines],
@@ -102,7 +105,7 @@ def analyse(text: str, classifier: LineClassifier | None = None) -> ScanReport:
         if not line:
             continue
         _collect_dates_and_trns(line, report)
-        if _SKIP.search(line) or _DATE.search(line) or not _LETTERS.search(line):
+        if _SKIP.search(line) or _DATE.search(line) or not _LETTERS.search(line) or not _MONEY.search(line):
             continue
         numbers = _numbers(line)
         if len(numbers) < 2:
@@ -118,8 +121,15 @@ def _item(
     maths, detail = check_line_maths(numbers)
     description = " ".join(_NUMBER.sub(" ", line).split())
     item = ScannedLine(text=line, description=description, numbers=numbers, maths=maths, maths_detail=detail)
-    if maths == "mismatch":
-        report.issues.append(Issue(Severity.ERROR, line[:40], f"line maths: {detail}", "scan_line_maths"))
+    if maths == "mismatch":  # from OCR text a misread digit looks like a wrong amount: a person checks it
+        report.issues.append(
+            Issue(
+                Severity.WARN,
+                line[:40],
+                f"line maths: {detail} (misread or wrong amount: check the scan)",
+                "scan_line_maths",
+            )
+        )
     if classifier and description:
         prediction = classifier.predict(description)
         item.category, item.confidence = prediction.category, prediction.confidence

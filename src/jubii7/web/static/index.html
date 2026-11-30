@@ -203,6 +203,11 @@ pre{margin:0;max-height:72vh;overflow:auto;border-radius:var(--radius-s);font-si
       <input id="scanUpload" type="file" accept="image/*,application/pdf" hidden>
       <button class="btn" id="scanSample">Try the original challenge photo</button>
     </div>
+    <div class="actions" style="margin-top:10px">
+      <select id="scanScenario" class="btn" aria-label="Scenario invoice"><option value="">Or test a scenario invoice with a planted error…</option></select>
+      <select id="scanVariant" class="btn" aria-label="Image quality"><option value="scan">clean scan</option><option value="photo">phone photo</option></select>
+      <button class="btn" id="scanScenarioGo">Scan it</button>
+    </div>
   </div>
   <div class="cols">
     <div class="panel">
@@ -265,7 +270,7 @@ pre{margin:0;max-height:72vh;overflow:auto;border-radius:var(--radius-s);font-si
   <div class="page-head">
     <span class="eyebrow">Model evaluation</span>
     <h1>Validated three ways</h1>
-    <p class="lead">5 × 5 repeated stratified k-fold to choose, a hold-out split for per-class detail, and an unseen challenge set for the honest number.</p>
+    <p class="lead">Trained on real and synthetic lines, selected on a validation set, then scored once on a fresh test set written before selection. Differences are checked with a paired bootstrap.</p>
   </div>
   <div class="stats" id="modelKpis"></div>
   <div class="panel"><div class="panel-h"><div><h2>Candidates</h2><p>Each run logged to MLflow</p></div></div><div class="panel-b" id="runs"></div></div>
@@ -403,7 +408,7 @@ async function boot() {
     $("#overviewLead").insertAdjacentHTML("beforeend", ` Here the checks run as the project's own Python code inside your browser, with no server.`);
   }
   D = await api("/api/dashboard");
-  renderOverview(); renderModel(); renderQuality();
+  renderOverview(); renderModel(); renderQuality(); renderScenarioPicker();
   await loadInvoice("original"); runCheck();
   loadFiles(); loadDocs();
   if (new URLSearchParams(location.search).has("demo") && location.hash === "#scan") ocr("sample-scan.jpg");  // shareable demo link
@@ -417,7 +422,7 @@ function renderOverview() {
   $("#kpis").innerHTML = [
     stat("AED 102.26", "overcharge found", "correct total 23,504.04, printed 23,606.30", true),
     stat("10", "errors caught", "plus 3 warnings, 1 note"),
-    stat(pct(ch.cascade_automation), "lines decided automatically", `on unseen lines, ${pct(ch.cascade_automated_accuracy)} correct`),
+    stat(pct(ch.test_v2_cascade_automation ?? ch.cascade_automation), "lines decided automatically", `fresh test set, ${pct(ch.test_v2_cascade_automated_accuracy ?? ch.cascade_automated_accuracy)} correct`),
     stat(tests.length ? `${passed}/${tests.length}` : "–", "tests passing", q.coverage ? `${q.coverage.total}% coverage` : ""),
   ].join("");
   $("#gates").innerHTML = gatePills();
@@ -468,6 +473,9 @@ async function ocr(source) {
     const canvas = await drawToCanvas(source);
     if (!window.Tesseract) { progress("Loading text recognition…"); await loadScript("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"); }
     ocrWorker ||= await Tesseract.createWorker(["eng", "ara"], 1, {logger: m => progress(m.status, m.progress)});
+    // Invoices are one column of rows: single-column layout + kept spacing reads table rows
+    // (clean scans: 2/21 -> 20/21 line items in scripts/ocr_benchmark.py).
+    await ocrWorker.setParameters({tessedit_pageseg_mode: "4", preserve_interword_spaces: "1"});
     progress("Recognising text…", 0);
     const {data} = await ocrWorker.recognize(canvas);
     $("#ocrText").value = data.text; syncAnalyse();
@@ -478,6 +486,16 @@ async function ocr(source) {
 $("#scanCamera").onchange = e => e.target.files[0] && ocr(e.target.files[0]);
 $("#scanUpload").onchange = e => e.target.files[0] && ocr(e.target.files[0]);
 $("#scanSample").onclick = () => ocr("sample-scan.jpg");
+$("#scanScenarioGo").onclick = () => {
+  const id = $("#scanScenario").value; if (!id) return;
+  const v = $("#scanVariant").value;
+  ocr(`samples/${id}_${v}.${v === "scan" ? "png" : "jpg"}`);
+};
+function renderScenarioPicker() {
+  const nice = s => s.replaceAll("_", " ");
+  $("#scanScenario").insertAdjacentHTML("beforeend", (D.scenarios || []).map(r =>
+    `<option value="${esc(r.id)}">${esc(r.id)} · ${esc(r.scenario === "clean" ? "clean (no error)" : "planted: " + nice(r.scenario))}</option>`).join(""));
+}
 $("#scanAnalyse").onclick = analyseScan;
 const syncAnalyse = () => { $("#scanAnalyse").disabled = !$("#ocrText").value.trim(); };
 $("#ocrText").addEventListener("input", syncAnalyse); syncAnalyse();
@@ -495,7 +513,7 @@ async function analyseScan() {
          <td>${l.needs_review ? badge("review", "WARN") : badge("auto", "OK")}</td></tr>`).join("")}</table>`
     : `<p class="muted">No line items found (a line item needs a description and at least two numbers).</p>`;
   $("#scanResult").innerHTML = `<div class="row" style="margin-bottom:6px">${badge(s.line_items + " line items", "INFO")} ${badge(s.maths_checked + " maths checked", "INFO")}
-      ${badge(s.errors + " errors", s.errors ? "ERROR" : "OK")} ${badge(s.needs_review + " lines for review", s.needs_review ? "WARN" : "OK")}</div>
+      ${badge(s.errors + " errors", s.errors ? "ERROR" : "OK")} ${badge((s.to_check ?? 0) + " to check", s.to_check ? "WARN" : "OK")} ${badge(s.needs_review + " lines for review", s.needs_review ? "WARN" : "OK")}</div>
     <h3>Line items</h3>${lines}
     <div class="cols"><div><h3>Dates</h3>${r.dates.map(d => `${badge(d.valid ? "valid" : "invalid", d.valid ? "OK" : "ERROR")} <span class="mono">${esc(d.date)}</span>`).join("<br>") || "<span class='muted'>none found</span>"}</div>
     <div><h3>TRNs (15 digits)</h3>${r.trns.map(x => `<span class="mono">${esc(x)}</span>`).join("<br>") || "<span class='muted'>none found</span>"}</div></div>
@@ -566,10 +584,10 @@ function renderModel() {
   const card = D.model_card, ev = D.evaluation;
   if (!card || !ev) { $("#modelKpis").innerHTML = `<div class="stat muted">Run <span class="mono">jubii7 train</span> first.</div>`; return; }
   const best = card.runs[card.model], ch = card.challenge_set || {};
-  $("#modelKpis").innerHTML = [stat(f3(best.cv_f1_macro_mean), "cross-validated macro-F1", `± ${f3(best.cv_f1_macro_std)} over 25 folds`, true),
-    stat(f3(card.holdout.f1_macro), "hold-out macro-F1", "18 rows, indicative only"),
-    stat(f3(ch.cascade_f1), "unseen lines, rules → model", `model alone ${f3(ch.model_f1)}`),
-    stat(pct(ch.cascade_automation), "decided automatically", `model alone ${pct(ch.model_automation)}`)].join("");
+  $("#modelKpis").innerHTML = [stat(f3(ch.test_v2_model_f1), "final test macro-F1", "30 new lines, scored once", true),
+    stat(pct(ch.test_v2_model_automation), "model decides itself", `${pct(ch.test_v2_model_automated_accuracy)} of those correct (was 50%)`),
+    stat(f3(ch.test_v2_cascade_f1), "rules → model, final test", `validation set: ${f3(ch.cascade_f1)}`),
+    stat(pct(ch.test_v2_cascade_automation), "decided automatically", `${pct(ch.test_v2_cascade_automated_accuracy)} correct`)].join("");
   $("#runs").innerHTML = `<table><tr><th>Run</th><th class="num">CV macro-F1</th><th class="num">± std</th><th class="num">CV accuracy</th><th class="num">Hold-out F1</th><th class="num">Hold-out log loss</th><th>MLflow run</th></tr>${Object.entries(card.runs).map(([n, r]) =>
     `<tr><td>${n === card.model ? "<b>" + esc(n) + "</b> ✓" : esc(n)}</td><td class="num">${f3(r.cv_f1_macro_mean)}</td><td class="num">${f3(r.cv_f1_macro_std)}</td><td class="num">${f3(r.cv_accuracy_mean)}</td><td class="num">${f3(r.test_f1_macro)}</td><td class="num">${f3(r.test_log_loss)}</td><td class="mono muted">${esc(String(r.run_id).slice(0, 8))}</td></tr>`).join("")}</table>`;
   const c = ev.curves || {}, blue = css("--blue") || "#2563eb", orange = css("--orange") || "#ea580c";
@@ -586,7 +604,7 @@ function renderModel() {
   $("#mistakes").innerHTML = `<table><tr><th>Line</th><th>True</th><th>Predicted</th><th class="num">Confidence</th><th>Source</th></tr>${m.map(r => `<tr><td dir="auto">${esc(r.text)}</td><td>${esc(r.label)}</td><td class="err">${esc(r.predicted)}</td><td class="num">${esc(r.confidence)}</td><td class="muted">${esc(r.source)}</td></tr>`).join("")}</table>`;
   const caps = {"01": "Model comparison: mean ± std macro-F1 over 25 CV folds.", "02": "Spread of macro-F1 across folds: small data means wide spread.", "03": "Per-class precision / recall / F1 on the hold-out split.",
     "04": "Confusion matrix on the hold-out split.", "05": "Learning curve: validation still rising → more labels help most.", "06": "Regularisation curve for logistic regression (C).",
-    "07": "SGD learning-rate sweep.", "08": "Training loss and validation F1 per epoch at three learning rates.", "09": "Rules → model vs model on the unseen challenge set (honest).", "10": "Same comparison under CV on the training rows (optimistic for the rules)."};
+    "07": "SGD learning-rate sweep.", "08": "Training loss and validation F1 per epoch at three learning rates.", "09": "Rules → model vs model on the unseen challenge set (honest).", "10": "Same comparison under CV on the training rows (optimistic for the rules).", "11": "Round 2 on the final test set (scored once): same F1, far more lines decided automatically."};
   $("#figures").innerHTML = (D.figures || []).map(f => `<figure><img src="figures/${esc(f)}" alt="${esc(f)}" loading="lazy"><figcaption>${esc(caps[f.slice(0, 2)] || f)}</figcaption></figure>`).join("");
 }
 

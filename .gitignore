@@ -11,3 +11,5 @@ mlruns/
 mlflow.db
 reports/quality/*.err
 site/
+scripts/ocr/node_modules/
+reports/ocr/

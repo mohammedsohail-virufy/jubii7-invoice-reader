@@ -44,6 +44,9 @@ ignore = ["PLR2004", "PLR0913", "RUF001", "RUF002", "RUF003"]  # magic numbers i
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "PLR2004"]
+"src/jubii7/synth/**" = ["S311"]
+"scripts/generate_scenarios.py" = ["S311", "E501"]  # seeded image noise; HTML template lines  # seeded random for reproducible synthetic data, not security
+"src/jubii7/synth/catalogue.py" = ["E501"]  # one catalogue item per line reads best
 
 [tool.ruff.lint.mccabe]
 max-complexity = 8

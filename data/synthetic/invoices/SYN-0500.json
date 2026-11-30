@@ -1,0 +1,115 @@
+{
+  "supplier": {
+    "name_en": "SAMPLE BUILDING MATERIALS LLC",
+    "name_ar": "مؤسسة نموذجية لمواد البناء",
+    "address": "Industrial Area, UAE (fictitious)",
+    "trn": "186298748499075"
+  },
+  "invoice_no": "SYN-0500",
+  "date": "15/11/2026",
+  "customer_ar": "مؤسسة تجريبية للمقاولات",
+  "customer_trn": "145501584972856",
+  "po_no": "PO/٠٥٠٠",
+  "delivery_to_ar": "موقع مشروع - أبوظبي",
+  "payment": {
+    "cash": false,
+    "bank_transfer": true,
+    "cheque": false,
+    "credit": false
+  },
+  "groups": [
+    {
+      "name": "Site A - Foundation",
+      "lines": [
+        {
+          "no": 1,
+          "desc_en": "Kerbstone 100 cm",
+          "desc_ar": "بردورة",
+          "unit": "حبة",
+          "ordered": "٢٤٦٨",
+          "delivered": "٢٤٦٨",
+          "unit_price": "15.09",
+          "amount": "37,242.12",
+          "_category": "blocks"
+        },
+        {
+          "no": 2,
+          "desc_en": "Rapid hardening cement 50 kg",
+          "desc_ar": "أسمنت سريع التصلب",
+          "unit": "كيس",
+          "ordered": "29",
+          "delivered": "29",
+          "unit_price": "23.62",
+          "amount": "684.98",
+          "_category": "cement"
+        },
+        {
+          "no": 3,
+          "desc_en": "Masonry cement 40 kg",
+          "desc_ar": "أسمنت بناء",
+          "unit": "كيس",
+          "ordered": "186",
+          "delivered": "186",
+          "unit_price": "19.69",
+          "amount": "3,662.34",
+          "_category": "cement"
+        }
+      ],
+      "subtotal": "41,589.44"
+    },
+    {
+      "name": "Site B - Walls & roof",
+      "lines": [
+        {
+          "no": 4,
+          "desc_en": "Crushed gabbro 10 mm",
+          "desc_ar": "كسارة جابرو",
+          "unit": "طن",
+          "ordered": "18",
+          "delivered": "18",
+          "unit_price": "82.64",
+          "amount": "1,487.52",
+          "_category": "aggregates"
+        },
+        {
+          "no": 5,
+          "desc_en": "Transport to site",
+          "desc_ar": "نقل إلى الموقع",
+          "unit": "trip",
+          "ordered": "1",
+          "delivered": "1",
+          "unit_price": "272.98",
+          "amount": "272.98",
+          "_category": "services"
+        }
+      ],
+      "subtotal": "1,760.50"
+    }
+  ],
+  "totals": {
+    "total_before_discount": "43,349.94",
+    "discount_label": "Discount 5% on Site B",
+    "discount": "(88.03)",
+    "taxable_amount": "43,261.91",
+    "vat_rate": 0.05,
+    "vat": "2,163.10",
+    "grand_total": "45,425.01"
+  },
+  "amount_in_words_value": "45,479.01",
+  "deliveries": [
+    {
+      "id": "D1",
+      "items": [
+        1
+      ],
+      "planned_date": "16/11/2026",
+      "received_by": "Site engineer"
+    }
+  ],
+  "terms_en": "Payment due within 45 days of invoice date.",
+  "terms_ar": "يستحق الدفع خلال ٤٥ يوماً.",
+  "terms_days_en": "45",
+  "terms_days_ar": "٤٥",
+  "customer_signature": "signed",
+  "_scenario": "words_mismatch"
+}

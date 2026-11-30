@@ -1,0 +1,30 @@
+SAMPLE BUILDING MATERIALS LLC ‏مؤسسة نموذجية لمواد                                             البناء‎
+Industrial Area, UAE (fictitious) ‏فاتورة                                                                                                                                              ضريبية‎
+1 ‏الا‎ 3
+Tax Invoice No. SYN-0400 Date 01/11/2026 Customer TRN 142490111348698
+# | Description                                              Unit       Ordered        Delivered        Unit price        Amount AED
+Anchor bolt M16                                                .
+1 ‏مسمار تثبيت حديد‎                                          piece     480            480               6.40              3,072.00
+2 | Hollow block 15 cm                                       piece | 2,340            2,340              2.79                6,528.60
+ ‏بلوكمجوف‎
+3 Hollow block 20 cm                                     piece 681              681                4.02               2,737.62
+ ‏بلوكمجوف‎
+0 Portland cement 50 kg                                bag       217             217               17.84             3,871.28
+ ‏ممتبور‎
+5 Comen based tile adhesive 20 kg                      bag        70                70                  25.29               1,770.30
+ ‏لاصق بلاطأسمنتي‎
+Fill sand                                                              3              “1.                   1.
+8: ‏رمل ردم‎                                                       a                                                  36.36               2,181.60
+Crane hire per hour
+7 ‏إيجار رافعة‎                                                    hour       10                10                  601.20             6,012.00
+Subtotal Site A 12,338.22
+Subtotal Site B 13,835.18
+Total before discount 26,173.40
+Discount 2% on Site B (276.70)
+Taxable amount 25,896.70
+VAT 5% 1,308.67
+Grand total 27,205.37
+Amount in words (value) 27,205.37
+Payment: bank_transfer D1 delivery 02/11/2026
+Payment due within 45 days of invoice date. ‏يستحق الدفع خلال ©؛ يوما.‎
+SAMPLE DOCUMENT - all names, numbers and companies are fictitious ٠ scenario test set

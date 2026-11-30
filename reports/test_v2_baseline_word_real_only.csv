@@ -1,0 +1,31 @@
+text,label,source,rule,model,model_confidence,cascade,automatic,correct
+Cement Type I 50kg bags,cement,test_v2_final,cement,cement,0.499,cement,True,True
+OPC 52.5R bulk tanker,cement,test_v2_final,cement,cement,0.455,cement,True,True
+Block work mortar premix 40kg,cement,test_v2_final,blocks,blocks,0.61,blocks,True,False
+أسمنت مقاوم للأملاح ٥٠ كغ,cement,test_v2_final,cement,cement,0.667,cement,True,True
+اسمنت ابيض للتشطيبات,cement,test_v2_final,cement,services,0.273,cement,True,True
+Tile adhesive C1 grey 20kg,cement,test_v2_final,,cement,0.357,cement,False,True
+Reinforcing steel T16 B500B,steel,test_v2_final,steel,steel,0.553,steel,True,True
+Rebar couplers 25mm,steel,test_v2_final,steel,steel,0.543,steel,True,True
+Galvanized tie wire 1.5mm,steel,test_v2_final,,steel,0.386,steel,False,True
+حديد مبروم ١٦ ملم,steel,test_v2_final,steel,steel,0.822,steel,True,True
+شبك تسليح ملحوم,steel,test_v2_final,steel,steel,0.613,steel,True,True
+Structural steel angle 75x75x6,steel,test_v2_final,steel,steel,0.553,steel,True,True
+Dune sand for backfill,aggregates,test_v2_final,aggregates,aggregates,0.788,aggregates,True,True
+Coarse aggregate 20mm crushed,aggregates,test_v2_final,aggregates,aggregates,0.423,aggregates,True,True
+Washed river sand,aggregates,test_v2_final,aggregates,aggregates,0.795,aggregates,True,True
+رمل ناعم مغسول للخرسانة,aggregates,test_v2_final,aggregates,aggregates,0.801,aggregates,True,True
+حصمة ٢٠ ملم,aggregates,test_v2_final,,aggregates,0.364,aggregates,False,True
+Sub-base Class A,aggregates,test_v2_final,,aggregates,0.411,aggregates,False,True
+Concrete masonry units 200mm,blocks,test_v2_final,,services,0.322,services,False,False
+Hollow CMU 8 inch,blocks,test_v2_final,,blocks,0.295,blocks,False,True
+Paving stones grey 80mm,blocks,test_v2_final,,blocks,0.331,blocks,False,True
+بلوك اسمنتي مفرغ ٢٠ سم,blocks,test_v2_final,,blocks,0.889,blocks,True,True
+طابوق ٤ إنش,blocks,test_v2_final,blocks,blocks,0.316,blocks,True,True
+Kerb units precast,blocks,test_v2_final,blocks,services,0.273,blocks,True,True
+Mobile crane 50 ton with driver,services,test_v2_final,,services,0.283,services,False,True
+Boom pump charges,services,test_v2_final,,services,0.656,services,True,True
+Skip hire and disposal,services,test_v2_final,services,services,0.605,services,True,True
+رسوم النقل والتحميل,services,test_v2_final,services,services,0.72,services,True,True
+أجرة عمال تفريغ,services,test_v2_final,services,services,0.513,services,True,True
+Material testing fees,services,test_v2_final,services,aggregates,0.411,services,True,True

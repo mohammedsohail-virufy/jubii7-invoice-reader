@@ -58,3 +58,51 @@ On the unseen set the model fails on vocabulary it has never seen (TMT bars, cru
 6. **Taxonomy fix**: add `finishes / waterproofing` for the membrane.
 7. **Monitoring**: review rate, override rate, class-mix drift and low-confidence share,
    with monthly retraining from reviewed lines.
+
+---
+
+## Round 2 (30 Nov 2026): synthetic data and word+char features
+
+Reproduce: `python scripts/run_experiments.py` → `reports/experiments/augmentation.json`,
+figure `reports/figures/11_augmentation_experiment.png`.
+
+### What changed
+- **Synthetic training lines** (`src/jubii7/synth/`): a bilingual catalogue written from the labelling guide
+  (9 cement, 9 steel, 9 aggregate, 8 block and 8 service items), with real-world variation: Arabic-Indic
+  digits, sizes and units, casing, OCR-style typos and the "delivery of X = services" tie-break.
+  690 lines after removing any that copy an evaluation line.
+- **Word + character n-grams** side by side (`UnionLogRegSpec`): words carry meaning, character n-grams
+  survive plurals, Arabic spelling variants and OCR slips.
+
+### Evaluation discipline
+| Set | Role | Rule |
+|---|---|---|
+| 57 labelled lines | training; CV for the real-only comparison | CV is **not** used to judge augmented models (synthetic lines resemble these rows, so CV jumps to 1.00) |
+| Challenge set (30) | **validation**: model selection | a test guarantees no word unique to it appears in the generator |
+| Test set v2 (30) | **final test** | written and committed (`a8e1020`) before selection; scored **once** |
+
+### Validation (challenge set)
+| Model | Training data | Model F1 | Rules → model F1 | Decided automatically |
+|---|---|---|---|---|
+| word | real | 0.655 | 0.754 | 63% |
+| word + char | real | 0.713 | 0.797 | 70% |
+| word + char | real + 690 synthetic | **0.859** | **0.874** | **80%** (96% correct) |
+
+### Final test (test set v2, scored once)
+| | Current (word, real only) | Improved (word + char, + synthetic) | Difference, 95% bootstrap CI |
+|---|---|---|---|
+| Model macro-F1 | 0.833 | 0.829 | −0.003 [−0.105, +0.097]: **no change** |
+| Rules → model F1 | 0.933 | 0.899 | −0.037 [−0.122, 0.000]: one line |
+| Lines the model decides itself | 50% (93% correct) | **77% (100% correct)** | **+26.7 pts [+10, +43]** |
+| Decided automatically with rules | 73% (95% correct) | **87% (96% correct)** | |
+
+**Reading it honestly:** the validation gain in F1 did not carry to the fresh test set; on 30 lines one
+line moves F1 by 0.03–0.07, and the interval spans zero. The repeatable gain is **confidence**: the model
+now makes a quarter more of the decisions itself, all correct, so fewer lines need a person. Fixed:
+`اسمنت ابيض` (spelling variant, learned from synthetic data). Lost: `Paving stones` (no paving vocabulary in
+the catalogue; not added after seeing the test set, so the next test set will tell).
+
+### Next
+More real labelled lines (the learning curve is still rising), paving / finishes vocabulary, a larger
+fresh test set (≥ 200 lines) so differences of a few points become measurable, and multilingual
+embeddings for unseen synonyms.

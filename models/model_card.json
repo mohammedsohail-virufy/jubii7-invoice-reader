@@ -1,13 +1,14 @@
 {
-  "model": "word_tfidf_logreg",
+  "model": "word_char_tfidf_logreg",
   "params": {
-    "model": "word_tfidf_logreg",
-    "analyzer": "word",
+    "model": "word_char_tfidf_logreg",
+    "analyzer": "word+char_wb",
     "ngram_range": "(1, 2)",
-    "C": 10.0
+    "C": 10.0,
+    "char_range": "(2, 5)"
   },
   "package_version": "1.0.0",
-  "trained_at": "2026-11-25T12:27:10+00:00",
+  "trained_at": "2026-11-30T10:20:44+00:00",
   "data": {
     "rows": 57,
     "excluded_unmapped": 0,
@@ -23,9 +24,10 @@
       "invoice": 10,
       "ai_generated_fixed": 2
     },
-    "arabic_rows": 27
+    "arabic_rows": 27,
+    "synthetic_rows": 690
   },
-  "selection": "highest mean macro-F1 over 5x5 repeated stratified CV",
+  "selection": "word+char TF-IDF + logistic regression on real + synthetic lines; chosen on the challenge set (validation), confirmed once on test_set_v2 (final test)",
   "runs": {
     "word_tfidf_logreg": {
       "cv_f1_macro_mean": 0.846476,
@@ -33,7 +35,7 @@
       "cv_accuracy_mean": 0.8627,
       "test_f1_macro": 0.769,
       "test_log_loss": 0.811,
-      "run_id": "f955cae9bce24734849c28b5df7233af"
+      "run_id": "bf7f780561f64b47995920d79225866f"
     },
     "char_tfidf_logreg": {
       "cv_f1_macro_mean": 0.833467,
@@ -41,7 +43,7 @@
       "cv_accuracy_mean": 0.8485,
       "test_f1_macro": 0.8262,
       "test_log_loss": 0.8134,
-      "run_id": "98832ee63463454d98243b7feeb080ac"
+      "run_id": "5ccb69d6de4b4ea884c0a4778a5bb0fe"
     },
     "char_tfidf_sgd": {
       "cv_f1_macro_mean": 0.82099,
@@ -49,39 +51,56 @@
       "cv_accuracy_mean": 0.8348,
       "test_f1_macro": 0.7667,
       "test_log_loss": 0.9361,
-      "run_id": "3247cb0ee10e45a2a597c39f66648895"
+      "run_id": "cc1f477ed2334230ae10a0f260b2fe8c"
+    },
+    "word_char_tfidf_logreg": {
+      "cv_f1_macro_mean": 0.838057,
+      "cv_f1_macro_std": 0.107021,
+      "cv_accuracy_mean": 0.8521,
+      "test_f1_macro": 0.769,
+      "test_log_loss": 0.7091,
+      "run_id": "75b556fae94a4109948eac868d3b6cbb"
     }
   },
   "holdout": {
-    "f1_macro": 0.769047619047619,
-    "accuracy": 0.7777777777777778,
-    "log_loss": 0.8110389531599966
+    "f1_macro": 1.0,
+    "accuracy": 1.0,
+    "log_loss": 0.02597161768980097
   },
   "cascade_cv": {
-    "model_f1": 0.8465,
+    "model_f1": 0.8381,
     "cascade_f1": 1.0,
     "rule_coverage": 1.0,
     "rule_precision": 1.0,
-    "model_automation": 0.6715,
+    "model_automation": 0.7052,
     "cascade_automation": 1.0,
-    "model_automated_accuracy": 0.9585,
+    "model_automated_accuracy": 0.9664,
     "cascade_automated_accuracy": 1.0
   },
   "challenge_set": {
     "rows": 30,
-    "model_f1": 0.6554,
-    "cascade_f1": 0.754,
+    "model_f1": 0.8587,
+    "cascade_f1": 0.8736,
     "rule_coverage": 0.5333,
     "rule_precision": 0.9375,
-    "model_automation": 0.2333,
-    "cascade_automation": 0.6333,
+    "model_automation": 0.6333,
+    "cascade_automation": 0.8,
     "model_automated_accuracy": 1.0,
-    "cascade_automated_accuracy": 0.9474
+    "cascade_automated_accuracy": 0.9583,
+    "test_v2_rows": 30,
+    "test_v2_model_f1": 0.8293,
+    "test_v2_cascade_f1": 0.8987,
+    "test_v2_rule_coverage": 0.6667,
+    "test_v2_rule_precision": 0.95,
+    "test_v2_model_automation": 0.7667,
+    "test_v2_cascade_automation": 0.8667,
+    "test_v2_model_automated_accuracy": 1.0,
+    "test_v2_cascade_automated_accuracy": 0.9615
   },
   "known_limits": [
     "57 labelled rows; metrics show the method, not production accuracy",
     "waterproofing membrane has no class (unmapped -> human review)",
     "keyword rules miss unseen synonyms (e.g. 'شحن' = shipping); see the challenge set"
   ],
-  "sha256": "0beb281870bb89c64a75670cf70b89d8d596ea8fdd59fbcb7d86cc01b206b6ca"
+  "sha256": "93c7d77e65fa47a4c88005eefb273674aa0270aaf467c1341d6473d568ba7fc8"
 }

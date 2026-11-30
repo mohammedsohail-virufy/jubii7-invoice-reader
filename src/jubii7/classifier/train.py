@@ -21,6 +21,7 @@ from sklearn.model_selection import train_test_split
 
 from jubii7 import __version__
 from jubii7.classifier import SEED, plots
+from jubii7.classifier.augment import SYNTH_PER_CATEGORY, synthetic_frame, training_frame
 from jubii7.classifier.data import Dataset, load_dataset
 from jubii7.classifier.evaluate import (
     HoldoutReport,
@@ -34,7 +35,7 @@ from jubii7.classifier.evaluate import (
     learning_rate_sweep,
     regularisation_curve_data,
 )
-from jubii7.classifier.models import CANDIDATES, LogRegSpec, ModelSpec, SgdSpec
+from jubii7.classifier.models import CANDIDATES, PRODUCTION, LogRegSpec, ModelSpec, SgdSpec
 from jubii7.classifier.portable import export_model
 from jubii7.classifier.rules import KeywordRules
 from jubii7.classifier.tracking import ExperimentTracker, make_tracker
@@ -55,6 +56,10 @@ class Paths:
     @property
     def challenge(self) -> Path:
         return self.root / "data" / "challenge_set.csv"
+
+    @property
+    def test_v2(self) -> Path:
+        return self.root / "data" / "test_set_v2.csv"
 
     @property
     def reports(self) -> Path:
@@ -104,16 +109,22 @@ def train(
     split = Split.of(dataset.texts, dataset.labels)
 
     runs, fold_scores = compare_candidates(candidates, dataset, split, tracker or make_tracker(root))
-    best = max(
-        candidates, key=lambda s: float(runs[s.name]["cv_f1_macro_mean"])
-    )  # CV, not the tiny test split
-    holdout = holdout_report(best.build().fit(split.x_train, split.y_train), split.x_test, split.y_test)
+    # Production = word+char features trained on real + synthetic lines. Real-only CV above can't
+    # judge augmented models (synthetic lines resemble the validation rows), so the choice was made
+    # on the challenge set and confirmed once on test_set_v2 (docs/MODEL_REPORT.md).
+    best = production if (production := PRODUCTION) in candidates else candidates[0]
+    synthetic = synthetic_frame(SYNTH_PER_CATEGORY, exclude=_evaluation_texts(paths, dataset))
+    holdout = holdout_report(
+        best.build().fit(*_xy(training_frame(dataset.frame.loc[split.x_train.index], synthetic))),
+        split.x_test,
+        split.y_test,
+    )
 
     paths.figures.mkdir(parents=True, exist_ok=True)
     write_holdout_reports(
         best=best, dataset=dataset, holdout=holdout, runs=runs, fold_scores=fold_scores, paths=paths
     )
-    cascade, challenge = evaluate_rules_cascade(best, dataset, paths)
+    cascade, challenge = evaluate_rules_cascade(best, dataset, paths, synthetic)
     curves = diagnostic_curves(best, candidates, dataset, paths) if with_curves else {}
 
     card = save_model(
@@ -124,6 +135,7 @@ def train(
         holdout=holdout,
         cascade=cascade,
         challenge=challenge,
+        synthetic=synthetic,
     )
     evaluation = {
         "runs": runs,
@@ -182,10 +194,22 @@ def write_holdout_reports(
     plots.confusion(holdout.confusion_matrix, paths.figures / "04_confusion_matrix.png")
 
 
+def _evaluation_texts(paths: Paths, dataset: Dataset) -> pd.Series:
+    """Every text used for evaluation: synthetic lines may never copy one."""
+    texts = [dataset.texts] + [
+        pd.read_csv(p, encoding="utf-8")["text"] for p in (paths.challenge, paths.test_v2) if p.exists()
+    ]
+    return pd.concat(texts, ignore_index=True)
+
+
+def _xy(frame: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
+    return frame["text"], frame["label"]
+
+
 def evaluate_rules_cascade(
-    best: ModelSpec, dataset: Dataset, paths: Paths
+    best: ModelSpec, dataset: Dataset, paths: Paths, synthetic: pd.DataFrame | None = None
 ) -> tuple[dict[str, float], dict[str, float]]:
-    """Rules -> model, on CV (optimistic for rules) and on the unseen challenge set (honest)."""
+    """Rules -> model, on CV (optimistic for rules), the challenge set and the final test set."""
     cascade = evaluate_cascade(best, dataset.frame, KeywordRules())
     plots.cascade_comparison(
         cascade, paths.figures / "10_cascade_vs_model_cv.png", "CV on training rows (optimistic)"
@@ -193,12 +217,19 @@ def evaluate_rules_cascade(
     challenge: dict[str, float] = {}
     if paths.challenge.exists():
         challenge_set = load_dataset(paths.challenge).frame
-        challenge, rows = evaluate_challenge(best, dataset.frame, challenge_set, KeywordRules())
+        train_frame = training_frame(dataset.frame, synthetic)
+        challenge, rows = evaluate_challenge(best, train_frame, challenge_set, KeywordRules())
         rows.to_csv(paths.reports / "challenge_predictions.csv", index=False, encoding="utf-8")
         plots.cascade_comparison(
             challenge, paths.figures / "09_cascade_vs_model_challenge.png", "unseen challenge set"
         )
-        logger.info("challenge set (honest): %s", challenge)
+        logger.info("challenge set (validation): %s", challenge)
+        if paths.test_v2.exists():  # deterministic re-computation of the once-scored final test
+            test_set = load_dataset(paths.test_v2).frame
+            challenge_v2, rows_v2 = evaluate_challenge(best, train_frame, test_set, KeywordRules())
+            rows_v2.to_csv(paths.reports / "test_v2_predictions.csv", index=False, encoding="utf-8")
+            challenge = {**challenge, **{f"test_v2_{k}": v for k, v in challenge_v2.items()}}
+            logger.info("final test set v2: %s", challenge_v2)
     return cascade, challenge
 
 
@@ -237,9 +268,10 @@ def save_model(
     holdout: HoldoutReport,
     cascade: dict[str, float],
     challenge: dict[str, float],
+    synthetic: pd.DataFrame | None = None,
 ) -> dict[str, object]:
-    """Fit on all rows, save, and write a model card with a SHA-256 for safe loading."""
-    final = best.build().fit(dataset.texts, dataset.labels)
+    """Fit on all real (+ synthetic) rows, save, and write a model card with a SHA-256."""
+    final = best.build().fit(*_xy(training_frame(dataset.frame, synthetic)))
     paths.model.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(final, paths.model)
     if isinstance(best, LogRegSpec):  # browser-portable copy for the GitHub Pages demo
@@ -250,8 +282,11 @@ def save_model(
         "params": best.params(),
         "package_version": __version__,
         "trained_at": datetime.now(UTC).isoformat(timespec="seconds"),
-        "data": dataset.summary(),
-        "selection": "highest mean macro-F1 over 5x5 repeated stratified CV",
+        "data": {**dataset.summary(), "synthetic_rows": 0 if synthetic is None else len(synthetic)},
+        "selection": (
+            "word+char TF-IDF + logistic regression on real + synthetic lines; chosen on the challenge "
+            "set (validation), confirmed once on test_set_v2 (final test)"
+        ),
         "runs": runs,
         "holdout": holdout.summary(),
         "cascade_cv": cascade,

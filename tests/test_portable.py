@@ -13,7 +13,7 @@ from jubii7.classifier.portable import PortableModel, export_model
 from jubii7.classifier.predictor import Predictor
 
 ROOT = Path(__file__).resolve().parents[1]
-LOGREG_SPECS = [s for s in CANDIDATES if isinstance(s, LogRegSpec)]
+LOGREG_SPECS = [s for s in CANDIDATES if isinstance(s, LogRegSpec)]  # includes the word+char union
 
 
 @pytest.fixture(scope="module")
@@ -48,3 +48,23 @@ def test_portable_model_plugs_into_the_cascade() -> None:
     cascade = Cascade([RuleClassifier(), ModelClassifier(Predictor(PortableModel(weights)))])
     assert cascade.predict("Rebar 12 mm").category == "steel"
     assert cascade.predict("Item 47").source == "model"
+
+
+def test_format_1_weights_still_load() -> None:
+    """Weights exported before word+char support keep working (backward compatibility)."""
+    data = load_dataset(ROOT / "data" / "lines.csv")
+    weights = export_model(LOGREG_SPECS[0].build().fit(data.texts, data.labels))
+    block = weights["blocks"][0]  # type: ignore[index]
+    v1 = {
+        "analyzer": block["analyzer"],
+        "ngram_range": block["ngram_range"],
+        "vocabulary": block["vocabulary"],
+        "idf": block["idf"],
+        "classes": weights["classes"],
+        "coef": weights["coef"],
+        "intercept": weights["intercept"],
+    }
+    np.testing.assert_allclose(
+        PortableModel(v1).predict_proba(["Rebar 12 mm"]),
+        PortableModel(weights).predict_proba(["Rebar 12 mm"]),
+    )

@@ -1,0 +1,12 @@
+id,scenario,expected_check,line_items
+SYN-0100,clean,,5
+SYN-0200,line_maths,line_amount,6
+SYN-0300,subtotal,subtotal,6
+SYN-0400,vat_pre_discount,vat_base,7
+SYN-0500,words_mismatch,amount_in_words,5
+SYN-0600,two_payment_methods,payment_method,5
+SYN-0700,terms_conflict,bilingual_terms,5
+SYN-0800,invalid_date,delivery_date,8
+SYN-0900,short_delivery,short_delivery,6
+SYN-1000,missing_signature,signatures,7
+SYN-1100,bad_trn,trn_format,6

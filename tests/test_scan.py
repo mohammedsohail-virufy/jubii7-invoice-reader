@@ -69,3 +69,14 @@ def test_check_line_maths(numbers: list[float], expected: str) -> None:
 def test_empty_and_noise_text() -> None:
     assert analyse("").to_dict()["summary"]["line_items"] == 0
     assert analyse("|||  ...  ###").to_dict()["lines"] == []
+
+
+def test_noise_lines_without_money_are_not_line_items() -> None:
+    noise = "Payment Bank transter ) . Cheque 0 Crean 2\nIndustrial Area 4, Sharjah, UAE Tel 06 000 0000"
+    assert analyse(noise).to_dict()["lines"] == []
+
+
+def test_scanned_maths_mismatch_is_a_review_flag_not_a_rejection() -> None:
+    """From OCR text a misread digit looks like a wrong amount, so a person checks it."""
+    issue = next(i for i in analyse("Washed sand 24 65.00 1,650.00").issues if i.check == "scan_line_maths")
+    assert issue.severity.value == "WARN"

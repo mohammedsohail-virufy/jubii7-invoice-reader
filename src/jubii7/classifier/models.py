@@ -13,7 +13,7 @@ from typing import Any
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression, SGDClassifier
-from sklearn.pipeline import Pipeline
+from sklearn.pipeline import FeatureUnion, Pipeline
 
 from jubii7.classifier import SEED
 from jubii7.text import preprocess
@@ -86,8 +86,38 @@ class SgdSpec(ModelSpec):
         return {**super().params(), "eta0": self.eta0, "alpha": self.alpha, "epochs": self.epochs}
 
 
+@dataclass(frozen=True)
+class UnionLogRegSpec(LogRegSpec):
+    """Word n-grams + character n-grams side by side, then logistic regression.
+
+    Words carry meaning ("hire", "rebar"); character n-grams survive Arabic prefixes,
+    plurals, OCR slips and unseen spellings ("bricks" still shares n-grams with "brick").
+    """
+
+    char_range: tuple[int, int] = (2, 5)
+
+    def build(self) -> Pipeline:
+        word = TfidfVectorizer(
+            preprocessor=preprocess, analyzer="word", ngram_range=self.ngram_range, sublinear_tf=True
+        )
+        char = TfidfVectorizer(
+            preprocessor=preprocess, analyzer="char_wb", ngram_range=self.char_range, sublinear_tf=True
+        )
+        return Pipeline(
+            [("tfidf", FeatureUnion([("word", word), ("char", char)])), ("clf", self.classifier())]
+        )
+
+    def params(self) -> dict[str, object]:
+        return {**super().params(), "analyzer": "word+char_wb", "char_range": str(self.char_range)}
+
+
 CANDIDATES: tuple[ModelSpec, ...] = (
     LogRegSpec(name="word_tfidf_logreg", analyzer="word", ngram_range=(1, 2), C=10.0),
     LogRegSpec(name="char_tfidf_logreg", analyzer="char_wb", ngram_range=(2, 5), C=10.0),
     SgdSpec(name="char_tfidf_sgd", analyzer="char_wb", ngram_range=(2, 5), eta0=0.1),
+    UnionLogRegSpec(name="word_char_tfidf_logreg", ngram_range=(1, 2), char_range=(2, 5), C=10.0),
 )
+
+# Chosen on the validation (challenge) set with synthetic augmentation; confirmed once on
+# data/test_set_v2.csv. See docs/MODEL_REPORT.md and scripts/run_experiments.py.
+PRODUCTION: ModelSpec = CANDIDATES[-1]

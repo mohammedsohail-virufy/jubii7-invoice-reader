@@ -1,0 +1,29 @@
+SAMPLE BUILDING MATERIALS LLC                                              ‏البناء‎ 3) gal ‏مؤسسة نموذجية‎
+Industrial Area, UAE (fictitious) ‏فاتورة                                                                                                             ضريبية‎
+TRN 188705545887307
+Tax Invoice No. SYN-0800 Date 03/11/2026 Customer TRN 147801610267040
+# Description                                  Unit         Ordered           Delivered            Unit price            Amount AED
+q |Sencrste bleck20.cm                      ‏حبة‎           294                294                   3.64                   1,070.16
+2 | Joel eam 300 mm                     ‏طول‎          5                   5                     632.26               3,161.30
+g | 000 0                                   3             vo                  Yo                     49.49                  1,237.25
+ ‏رملصحراوي‎
+4                    ‏طول 10010     ابه‎          8                   8                     350.88               2,807.04
+Lo Rebar25mm aa
+5                               ‏طن حديد    تسليح‎         3                3                  3,051.88           9,155.64
+g Hollow block 10 cm                        piece 1,436              1,436                2.85                  4,092.60
+ ‏بلوكمجوف‎
+Fill sand                                      3
+7 ‏رمل     ردم‎                                         a            59                  59                     39.43                 2,326.37
+g | Delivery charge                             ‏رحلة‎          3                    3                      327.96                983.88
+ ‏رسومالتوصيل‎
+Subtotal Site A 8,275.75
+Subtotal Site B 16,558.49
+Total before discount 24,834.24
+Discount 2% on Site B (331.17)
+Taxable amount 24,503.07
+VAT 5% 1,225.15
+Grand total 25,728.22
+Amount in words (value) 25,728.22
+Payment: bank_transfer D1 delivery 31/04/2027
+Payment due within 45 days of invoice date. Les: £0 ‏يستحق الدفع خلال‎
+SAMPLE DOCUMENT - all names, numbers and companies are fictitious - scenario test set

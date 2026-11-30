@@ -1,0 +1,24 @@
+SAMPLE BUILDING MATERIALS LLC                                             ‏البناء‎ 3) gal ‏مؤسسة نموذجية‎
+Industrial Area, UAE (fictitious) ‏فاتورة                                                                                                             ضريبية‎
+1 ‏اللا‎ 3
+Tax Invoice No. SYN-0400 Date 01/11/2026 Customer TRN 142490111348698
+#[oescipion [uni [owered ‏ممم‎ [untprice | Amountagd
+Anchor bolt M16                                                .
+ ‏بلوكمجوف‎
+ nad . i 7 22
+ ‏بلوكمجوف‎
+ ‏سمنتبور‎
+ ‏لاصق بلاطأسمنتي‎
+Fill sand                                                              3              “1.
+Crane hire per hour
+Subtotal Site A 12,338.22
+Subtotal Site B 13,835.18
+Total before discount 26,173.40
+Discount 2% on Site B (276.70)
+Taxable amount 25,896.70
+VAT 5% 1,308.67
+Grand total 27,205.37
+Amount in words (value) 27,205.37
+Payment: bank_transfer D1 delivery 02/11/2026
+Payment due within 45 days of invoice date. Les £0 ‏يستحق الدفع خلال‎
+SAMPLE DOCUMENT - all names, numbers and companies are fictitious ٠ scenario test set

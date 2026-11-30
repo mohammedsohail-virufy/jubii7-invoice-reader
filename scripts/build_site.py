@@ -66,6 +66,10 @@ def main() -> None:
 
     shutil.copytree(ROOT / "reports" / "figures", SITE / "figures")
     shutil.copy(ROOT / "data" / "original_invoice_photo.jpg", SITE / "sample-scan.jpg")
+    samples = ROOT / "data" / "synthetic" / "invoices"
+    (SITE / "samples").mkdir()
+    for image in [*samples.glob("*_scan.png"), *samples.glob("*_photo.jpg")]:
+        shutil.copy(image, SITE / "samples" / image.name)
     write_json(SITE / "data" / "dashboard.json", ReportReader(ROOT).payload())
     write_json(
         SITE / "data" / "invoice_original.json",

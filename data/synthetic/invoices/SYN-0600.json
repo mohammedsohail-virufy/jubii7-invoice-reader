@@ -1,0 +1,115 @@
+{
+  "supplier": {
+    "name_en": "SAMPLE BUILDING MATERIALS LLC",
+    "name_ar": "مؤسسة نموذجية لمواد البناء",
+    "address": "Industrial Area, UAE (fictitious)",
+    "trn": "109372175692013"
+  },
+  "invoice_no": "SYN-0600",
+  "date": "19/11/2026",
+  "customer_ar": "مؤسسة تجريبية للمقاولات",
+  "customer_trn": "138798845298720",
+  "po_no": "PO/٠٦٠٠",
+  "delivery_to_ar": "موقع مشروع - أبوظبي",
+  "payment": {
+    "cash": true,
+    "bank_transfer": true,
+    "cheque": false,
+    "credit": false
+  },
+  "groups": [
+    {
+      "name": "Site A - Foundation",
+      "lines": [
+        {
+          "no": 1,
+          "desc_en": "Washed gravel 10 mm",
+          "desc_ar": "حصى مغسول",
+          "unit": "طن",
+          "ordered": "21",
+          "delivered": "21",
+          "unit_price": "63.18",
+          "amount": "1,326.78",
+          "_category": "aggregates"
+        },
+        {
+          "no": 2,
+          "desc_en": "White cement 25 kg",
+          "desc_ar": "أسمنت أبيض",
+          "unit": "كيس",
+          "ordered": "374",
+          "delivered": "374",
+          "unit_price": "28.85",
+          "amount": "10,789.90",
+          "_category": "cement"
+        },
+        {
+          "no": 3,
+          "desc_en": "Crushed gabbro 5 mm",
+          "desc_ar": "كسارة جابرو",
+          "unit": "tonne",
+          "ordered": "١١",
+          "delivered": "١١",
+          "unit_price": "58.63",
+          "amount": "644.93",
+          "_category": "aggregates"
+        }
+      ],
+      "subtotal": "12,761.61"
+    },
+    {
+      "name": "Site B - Walls & roof",
+      "lines": [
+        {
+          "no": 4,
+          "desc_en": "Crushed stone 10 mm",
+          "desc_ar": "كسارة",
+          "unit": "طن",
+          "ordered": "18",
+          "delivered": "18",
+          "unit_price": "60.93",
+          "amount": "1,096.74",
+          "_category": "aggregates"
+        },
+        {
+          "no": 5,
+          "desc_en": "Waste removal",
+          "desc_ar": "ترحيل نفايات",
+          "unit": "trip",
+          "ordered": "٣",
+          "delivered": "٣",
+          "unit_price": "276.01",
+          "amount": "828.03",
+          "_category": "services"
+        }
+      ],
+      "subtotal": "1,924.77"
+    }
+  ],
+  "totals": {
+    "total_before_discount": "14,686.38",
+    "discount_label": "Discount 2% on Site B",
+    "discount": "(38.50)",
+    "taxable_amount": "14,647.88",
+    "vat_rate": 0.05,
+    "vat": "732.39",
+    "grand_total": "15,380.27"
+  },
+  "amount_in_words_value": "15,380.27",
+  "deliveries": [
+    {
+      "id": "D1",
+      "items": [
+        1
+      ],
+      "planned_date": "20/11/2026",
+      "received_by": "Site engineer"
+    }
+  ],
+  "terms_en": "Payment due within 60 days of invoice date.",
+  "terms_ar": "يستحق الدفع خلال ٦٠ يوماً.",
+  "terms_days_en": "60",
+  "terms_days_ar": "٦٠",
+  "customer_signature": "signed",
+  "_scenario": "two_payment_methods"
+}

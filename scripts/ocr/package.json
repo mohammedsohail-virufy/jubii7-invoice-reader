@@ -1,0 +1,6 @@
+{
+  "name": "jubii7-ocr-benchmark",
+  "private": true,
+  "description": "Runs the same OCR engine as the website (Tesseract.js 5, Arabic + English) over image files.",
+  "dependencies": { "tesseract.js": "5.1.1" }
+}

@@ -1,0 +1,148 @@
+{
+  "supplier": {
+    "name_en": "SAMPLE BUILDING MATERIALS LLC",
+    "name_ar": "مؤسسة نموذجية لمواد البناء",
+    "address": "Industrial Area, UAE (fictitious)",
+    "trn": "188705545887307"
+  },
+  "invoice_no": "SYN-0800",
+  "date": "03/11/2026",
+  "customer_ar": "مؤسسة تجريبية للمقاولات",
+  "customer_trn": "147801610267040",
+  "po_no": "PO/٠٨٠٠",
+  "delivery_to_ar": "موقع مشروع - أبوظبي",
+  "payment": {
+    "cash": false,
+    "bank_transfer": true,
+    "cheque": false,
+    "credit": false
+  },
+  "groups": [
+    {
+      "name": "Site A - Foundation",
+      "lines": [
+        {
+          "no": 1,
+          "desc_en": "Concrete block 20 cm",
+          "desc_ar": "بلوك خرساني",
+          "unit": "حبة",
+          "ordered": "294",
+          "delivered": "294",
+          "unit_price": "3.64",
+          "amount": "1,070.16",
+          "_category": "blocks"
+        },
+        {
+          "no": 2,
+          "desc_en": "Steel I-beam 300 mm",
+          "desc_ar": "كمرة حديد",
+          "unit": "طول",
+          "ordered": "5",
+          "delivered": "5",
+          "unit_price": "632.26",
+          "amount": "3,161.30",
+          "_category": "steel"
+        },
+        {
+          "no": 3,
+          "desc_en": "Dune sand",
+          "desc_ar": "رمل صحراوي",
+          "unit": "م³",
+          "ordered": "٢٥",
+          "delivered": "٢٥",
+          "unit_price": "49.49",
+          "amount": "1,237.25",
+          "_category": "aggregates"
+        },
+        {
+          "no": 4,
+          "desc_en": "Steel channel 100 mm",
+          "desc_ar": "مجرى حديد",
+          "unit": "طول",
+          "ordered": "8",
+          "delivered": "8",
+          "unit_price": "350.88",
+          "amount": "2,807.04",
+          "_category": "steel"
+        }
+      ],
+      "subtotal": "8,275.75"
+    },
+    {
+      "name": "Site B - Walls & roof",
+      "lines": [
+        {
+          "no": 5,
+          "desc_en": "Rebar 25 mm",
+          "desc_ar": "حديد تسليح",
+          "unit": "طن",
+          "ordered": "3",
+          "delivered": "3",
+          "unit_price": "3,051.88",
+          "amount": "9,155.64",
+          "_category": "steel"
+        },
+        {
+          "no": 6,
+          "desc_en": "Hollow block 10 cm",
+          "desc_ar": "بلوك مجوف",
+          "unit": "piece",
+          "ordered": "1,436",
+          "delivered": "1,436",
+          "unit_price": "2.85",
+          "amount": "4,092.60",
+          "_category": "blocks"
+        },
+        {
+          "no": 7,
+          "desc_en": "Fill sand",
+          "desc_ar": "رمل ردم",
+          "unit": "م³",
+          "ordered": "59",
+          "delivered": "59",
+          "unit_price": "39.43",
+          "amount": "2,326.37",
+          "_category": "aggregates"
+        },
+        {
+          "no": 8,
+          "desc_en": "Delivery charge",
+          "desc_ar": "رسوم التوصيل",
+          "unit": "رحلة",
+          "ordered": "3",
+          "delivered": "3",
+          "unit_price": "327.96",
+          "amount": "983.88",
+          "_category": "services"
+        }
+      ],
+      "subtotal": "16,558.49"
+    }
+  ],
+  "totals": {
+    "total_before_discount": "24,834.24",
+    "discount_label": "Discount 2% on Site B",
+    "discount": "(331.17)",
+    "taxable_amount": "24,503.07",
+    "vat_rate": 0.05,
+    "vat": "1,225.15",
+    "grand_total": "25,728.22"
+  },
+  "amount_in_words_value": "25,728.22",
+  "deliveries": [
+    {
+      "id": "D1",
+      "items": [
+        1
+      ],
+      "planned_date": "31/04/2027",
+      "received_by": "Site engineer"
+    }
+  ],
+  "terms_en": "Payment due within 45 days of invoice date.",
+  "terms_ar": "يستحق الدفع خلال ٤٥ يوماً.",
+  "terms_days_en": "45",
+  "terms_days_ar": "٤٥",
+  "customer_signature": "signed",
+  "_scenario": "invalid_date"
+}

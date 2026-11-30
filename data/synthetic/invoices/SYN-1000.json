@@ -1,0 +1,137 @@
+{
+  "supplier": {
+    "name_en": "SAMPLE BUILDING MATERIALS LLC",
+    "name_ar": "مؤسسة نموذجية لمواد البناء",
+    "address": "Industrial Area, UAE (fictitious)",
+    "trn": "135971467579475"
+  },
+  "invoice_no": "SYN-1000",
+  "date": "08/11/2026",
+  "customer_ar": "مؤسسة تجريبية للمقاولات",
+  "customer_trn": "100271340523285",
+  "po_no": "PO/١٠٠٠",
+  "delivery_to_ar": "موقع مشروع - أبوظبي",
+  "payment": {
+    "cash": false,
+    "bank_transfer": true,
+    "cheque": false,
+    "credit": false
+  },
+  "groups": [
+    {
+      "name": "Site A - Foundation",
+      "lines": [
+        {
+          "no": 1,
+          "desc_en": "Cement based tile adhesive 25 kg",
+          "desc_ar": "لاصق بلاط أسمنتي",
+          "unit": "bag",
+          "ordered": "٢٢١",
+          "delivered": "٢٢١",
+          "unit_price": "28.94",
+          "amount": "6,395.74",
+          "_category": "cement"
+        },
+        {
+          "no": 2,
+          "desc_en": "Hollow block 10 cm",
+          "desc_ar": "بلوك مجوف",
+          "unit": "حبة",
+          "ordered": "633",
+          "delivered": "633",
+          "unit_price": "2.71",
+          "amount": "1,715.43",
+          "_category": "blocks"
+        },
+        {
+          "no": 3,
+          "desc_en": "Binding wire 1.2 mm",
+          "desc_ar": "سلك ربط",
+          "unit": "لفة",
+          "ordered": "48",
+          "delivered": "48",
+          "unit_price": "83.32",
+          "amount": "3,999.36",
+          "_category": "steel"
+        }
+      ],
+      "subtotal": "12,110.53"
+    },
+    {
+      "name": "Site B - Walls & roof",
+      "lines": [
+        {
+          "no": 4,
+          "desc_en": "Concrete block 20 cm",
+          "desc_ar": "بلوك خرساني",
+          "unit": "حبة",
+          "ordered": "684",
+          "delivered": "684",
+          "unit_price": "3.62",
+          "amount": "2,476.08",
+          "_category": "blocks"
+        },
+        {
+          "no": 5,
+          "desc_en": "Cement brick standard",
+          "desc_ar": "طابوق أسمنتي",
+          "unit": "حبة",
+          "ordered": "2,018",
+          "delivered": "2,018",
+          "unit_price": "1.03",
+          "amount": "2,078.54",
+          "_category": "blocks"
+        },
+        {
+          "no": 6,
+          "desc_en": "Cement based tile adhesive 20 kg",
+          "desc_ar": "لاصق بلاط أسمنتي",
+          "unit": "bag",
+          "ordered": "١٤٩",
+          "delivered": "١٤٩",
+          "unit_price": "26.24",
+          "amount": "3,909.76",
+          "_category": "cement"
+        },
+        {
+          "no": 7,
+          "desc_en": "Labour charges unloading",
+          "desc_ar": "أجور عمال",
+          "unit": "ساعة",
+          "ordered": "٦",
+          "delivered": "٦",
+          "unit_price": "141.68",
+          "amount": "850.08",
+          "_category": "services"
+        }
+      ],
+      "subtotal": "9,314.46"
+    }
+  ],
+  "totals": {
+    "total_before_discount": "21,424.99",
+    "discount_label": "Discount 2% on Site B",
+    "discount": "(186.29)",
+    "taxable_amount": "21,238.70",
+    "vat_rate": 0.05,
+    "vat": "1,061.94",
+    "grand_total": "22,300.64"
+  },
+  "amount_in_words_value": "22,300.64",
+  "deliveries": [
+    {
+      "id": "D1",
+      "items": [
+        1
+      ],
+      "planned_date": "09/11/2026",
+      "received_by": "Site engineer"
+    }
+  ],
+  "terms_en": "Payment due within 60 days of invoice date.",
+  "terms_ar": "يستحق الدفع خلال ٦٠ يوماً.",
+  "terms_days_en": "60",
+  "terms_days_ar": "٦٠",
+  "customer_signature": null,
+  "_scenario": "missing_signature"
+}
