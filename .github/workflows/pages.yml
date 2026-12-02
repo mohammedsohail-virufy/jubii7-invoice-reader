@@ -26,7 +26,7 @@ jobs:
       - run: pip install -e .
       - name: Build static site (dashboard + Pyodide bundle + portable model)
         run: python scripts/build_site.py
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
